@@ -1,4 +1,6 @@
-# Lelangin — Auction App (Frontend)
+# Balera — Lelang online real-time (Frontend)
+
+> **Barang incaran. Tiga cara menang.** Balera berasal dari _Balai Lelang Nusantara_. Aset brand ada di `public/brand/`.
 
 Prototype frontend untuk tugas kuliah (backend: Laravel, dikerjakan terpisah). Saat ini memakai **data dummy** dan **login dummy**, tanpa API.
 

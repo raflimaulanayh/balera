@@ -1,8 +1,8 @@
 import type { Auction, Bid, ProxyBid, User } from '../types'
 
 export const DEMO_USERS: User[] = [
-  { id: 'u-budi', name: 'Budi Santoso', email: 'budi@lelangin.id', role: 'buyer' },
-  { id: 'u-sari', name: 'Sari Collection', email: 'sari@lelangin.id', role: 'seller' },
+  { id: 'u-budi', name: 'Budi Santoso', email: 'budi@balera.id', role: 'buyer' },
+  { id: 'u-sari', name: 'Sari Collection', email: 'sari@balera.id', role: 'seller' },
 ]
 
 export const BOTS = [

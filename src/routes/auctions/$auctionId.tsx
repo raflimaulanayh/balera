@@ -17,6 +17,7 @@ import { AnimatedPrice } from '../../components/motion/AnimatedPrice'
 import { DutchPanel } from '../../features/auctions/DutchPanel'
 import { EnglishPanel } from '../../features/auctions/EnglishPanel'
 import { SealedPanel } from '../../features/auctions/SealedPanel'
+import { isWinner, WinMoment, WinStamp } from '../../features/auctions/WinMoment'
 import { auctionStatus, dutchPrice, resolveSealed } from '../../lib/auction-rules'
 import { formatRupiah } from '../../lib/money'
 import { useRealtime } from '../../lib/realtime'
@@ -197,6 +198,7 @@ function AuctionPage() {
   const { auction } = detail
   const status = auctionStatus(auction, now)
   const live = status === 'live'
+  const won = isWinner(detail, user?.id, now)
 
   let panel: React.ReactNode
   if (!user) {
@@ -230,7 +232,10 @@ function AuctionPage() {
       </Link>
       <div className="grid gap-8 lg:grid-cols-[1.2fr_1fr]">
         <div className="space-y-6 lg:sticky lg:top-24 lg:self-start">
-          <Gallery images={auction.images} category={auction.category} alt={auction.title} />
+          <div className="relative">
+            <Gallery images={auction.images} category={auction.category} alt={auction.title} />
+            {won && <WinStamp />}
+          </div>
           <Card>
             <Card.Header>
               <Card.Title>{t('auction.description')}</Card.Title>
@@ -270,7 +275,11 @@ function AuctionPage() {
               {auction.type === 'english' && live && (
                 <p className="text-xs text-muted">⏱ {t('auction.antiSnipingInfo')}</p>
               )}
-              {status === 'ended' && <EndedSummary detail={detail} />}
+              {won ? (
+                <WinMoment detail={detail} />
+              ) : (
+                status === 'ended' && <EndedSummary detail={detail} />
+              )}
               {panel}
               {user && (
                 <Button

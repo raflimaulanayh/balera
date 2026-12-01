@@ -174,7 +174,7 @@ function BrandSlide({ liveCount }: { liveCount: number }) {
         ) : undefined
       }
     >
-      <Eyebrow tone="dark">{t('common.tagline')}</Eyebrow>
+      <Eyebrow tone="dark">{t('common.descriptor')}</Eyebrow>
       <h1 className="text-5xl font-extrabold leading-[0.98] tracking-[-0.045em] sm:text-6xl">
         {t('home.heroTitleLead')} <Marker>{t('home.heroTitleMark')}</Marker>
       </h1>
@@ -204,7 +204,7 @@ function EndingSlide({ auction }: { auction: AuctionSummary }) {
       surface="bg-paper grid-paper"
       aside={
         <div className="relative mx-auto max-w-sm">
-          <TiltedCard rotate={2} className="overflow-hidden">
+          <TiltedCard rotate={0} className="overflow-hidden">
             <AuctionThumb
               images={auction.images}
               category={auction.category}
@@ -221,7 +221,7 @@ function EndingSlide({ auction }: { auction: AuctionSummary }) {
           </TiltedCard>
           <div className="absolute -bottom-14 -left-6">
             <TiltedCard
-              rotate={-4}
+              rotate={-3}
               delay={0.25}
               className="flex items-center gap-2 bg-lime px-4 py-3"
             >
@@ -270,7 +270,7 @@ function DutchSlide({ auction }: { auction: AuctionSummary }) {
       tone="light"
       surface="bg-lime [--grid-line:rgb(10_15_13/0.08)] grid-paper"
       aside={
-        <TiltedCard rotate={-2} className="mx-auto max-w-sm space-y-4 p-6">
+        <TiltedCard rotate={0} className="mx-auto max-w-sm space-y-4 p-6">
           <div className="flex items-center justify-between">
             <StepPill>{t('dutch.priceNow')}</StepPill>
             <TrendDownIcon weight="bold" className="size-6" />
@@ -328,7 +328,7 @@ function SealedSlide({ auction }: { auction?: AuctionSummary }) {
           {steps.map((text, i) => (
             <div key={text} className={i === 1 ? 'ml-10' : ''}>
               <TiltedCard
-                rotate={i % 2 ? 2 : -2}
+                rotate={i % 2 ? 3 : -3}
                 delay={i * 0.15}
                 className={`space-y-2 p-4 ${i === 1 ? 'bg-lime' : ''}`}
               >

@@ -1,7 +1,7 @@
 {
   "common": {
-    "appName": "Lelangin",
-    "tagline": "Lelang online yang adil & real-time",
+    "appName": "Balera",
+    "tagline": "Barang incaran. Tiga cara menang.",
     "search": "Cari barang lelang…",
     "auctions": "Lelang",
     "myBids": "Tawaran Saya",
@@ -23,11 +23,13 @@
     "you": "Kamu",
     "demoBanner": "Mode prototype — data dummy & bot penawar aktif",
     "prevPhoto": "Foto sebelumnya",
-    "nextPhoto": "Foto berikutnya"
+    "nextPhoto": "Foto berikutnya",
+    "descriptor": "Lelang online real-time",
+    "origin": "Balera, dari Balai Lelang Nusantara."
   },
   "home": {
     "heroTitle": "Menangkan barang impianmu, secara adil.",
-    "heroSubtitle": "Tiga format lelang dalam satu platform: lelang naik dengan auto-bid, lelang turun (Dutch), dan lelang tertutup (Vickrey). Semua update secara real-time.",
+    "heroSubtitle": "Balera adalah platform lelang online real-time untuk berburu dan menjual barang incaran, dari gadget hingga barang koleksi.",
     "explore": "Jelajahi lelang",
     "startSelling": "Mulai jual",
     "endingSoon": "Segera berakhir",
@@ -36,8 +38,8 @@
     "statLive": "Lelang aktif",
     "statBids": "Total tawaran",
     "statTypes": "Format lelang",
-    "heroTitleLead": "Menangkan barang impianmu,",
-    "heroTitleMark": "secara adil.",
+    "heroTitleLead": "Barang incaran.",
+    "heroTitleMark": "Tiga cara menang.",
     "formatsNote": "pilih gaya mainmu",
     "formatsLead": "Tiga cara menang,",
     "formatsMark": "satu tempat.",
@@ -110,7 +112,7 @@
     "reserveMet": "Harga cadangan tercapai",
     "reserveNotMet": "Harga cadangan belum tercapai",
     "extended": "Diperpanjang {{count}}×",
-    "extendedToast": "Waktu diperpanjang! Ada tawaran di menit terakhir.",
+    "extendedToast": "Waktu lelang diperpanjang.",
     "antiSnipingInfo": "Anti-sniping: tawaran di 60 detik terakhir memperpanjang waktu 60 detik.",
     "rules": "Cara kerja"
   },
@@ -138,7 +140,7 @@
     "priceNow": "Harga sekarang",
     "nextDrop": "Turun {{amount}} dalam",
     "floor": "Harga terendah",
-    "buyAt": "Beli di {{price}}",
+    "buyAt": "Beli di harga ini · {{price}}",
     "progress": "Penurunan harga",
     "sold": "Terjual ke {{name}} seharga {{price}}",
     "soldYou": "Selamat! Kamu membeli seharga {{price}}",
@@ -146,16 +148,16 @@
     "dropInfo": "Turun {{amount}} setiap {{seconds}} detik hingga {{floor}}."
   },
   "sealed": {
-    "submit": "Kirim tawaran tertutup",
+    "submit": "Kirim tawaran rahasia",
     "update": "Perbarui tawaran",
     "yourSealed": "Tawaran rahasiamu",
     "hiddenInfo": "Tawaran peserta lain dirahasiakan sampai lelang ditutup.",
-    "submitted": "Tawaran tertutup tersimpan",
+    "submitted": "Tawaranmu sudah tersimpan.",
     "reveal": "Hasil pembukaan tawaran",
     "winner": "Pemenang",
     "pays": "Membayar (harga tertinggi ke-2)",
     "vickreyInfo": "Prinsip Vickrey: pemenang membayar tawaran tertinggi kedua, sehingga strategi terbaik adalah menawar sesuai nilai sebenarnya.",
-    "youWon": "Selamat, kamu menang!",
+    "youWon": "Kamu menang lelang!",
     "rank": "Peringkat"
   },
   "me": {
@@ -208,7 +210,7 @@
     "removePhoto": "Hapus foto"
   },
   "auth": {
-    "title": "Masuk ke Lelangin",
+    "title": "Masuk ke Balera",
     "subtitle": "Prototype: password apa saja diterima.",
     "email": "Email",
     "password": "Password",
@@ -254,7 +256,7 @@
     "note": "gimana caranya?",
     "titleLead": "Dari klik pertama sampai",
     "titleMark": "palu diketuk.",
-    "intro": "Scroll pelan-pelan. Empat langkah ini yang terjadi di balik setiap lelang di Lelangin — semuanya real-time dan adil buat semua penawar.",
+    "intro": "Di Balera, aturan dan status lelang mudah dipahami dari tawaran pertama hingga hasil diumumkan. Scroll pelan-pelan untuk melihat empat langkahnya.",
     "start": "Mulai",
     "end": "Sold",
     "s1Tag": "Pilih",
@@ -295,5 +297,20 @@
     "live": "Update real-time dari semua lelang",
     "bid": "menawar",
     "sealedBid": "mengirim tawaran tertutup"
+  },
+  "win": {
+    "moment": "Palu jatuh. Barangnya milikmu!",
+    "confirmed": "Kamu menang lelang!",
+    "stamp": "punyamu!",
+    "pay": "Lihat detail pembayaran",
+    "paidAt": "Harga akhir"
+  },
+  "payment": {
+    "title": "Detail pembayaran",
+    "item": "Harga akhir barang lelang",
+    "fee": "Biaya layanan",
+    "total": "Total dibayar",
+    "prototypeNote": "Mode prototype: metode pembayaran akan tersedia setelah aplikasi terhubung dengan backend Balera.",
+    "backToAuction": "Kembali ke lelang"
   }
 }

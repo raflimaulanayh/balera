@@ -1,6 +1,6 @@
 import confetti from 'canvas-confetti'
 
-const COLORS = ['#f5c451', '#ffffff', '#6366f1', '#ec4899', '#22c55e']
+const COLORS = ['#D6EE30', '#F2C14E', '#F3F6F2', '#122922', '#1D6B48']
 
 /** Confetti burst for winning moments (leading bid, purchase, auction won). */
 export function celebrate() {

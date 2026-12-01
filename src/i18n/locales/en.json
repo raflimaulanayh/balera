@@ -1,7 +1,7 @@
 {
   "common": {
-    "appName": "Lelangin",
-    "tagline": "Fair, real-time online auctions",
+    "appName": "Balera",
+    "tagline": "Find your favorite. Three ways to win.",
     "search": "Search auctions…",
     "auctions": "Auctions",
     "myBids": "My Bids",
@@ -23,11 +23,13 @@
     "you": "You",
     "demoBanner": "Prototype mode — dummy data & bot bidders active",
     "prevPhoto": "Previous photo",
-    "nextPhoto": "Next photo"
+    "nextPhoto": "Next photo",
+    "descriptor": "Real-time online auctions",
+    "origin": "Balera, from Balai Lelang Nusantara."
   },
   "home": {
     "heroTitle": "Win what you love, fairly.",
-    "heroSubtitle": "Three auction formats in one platform: ascending with auto-bid, descending (Dutch), and sealed-bid (Vickrey). Everything updates in real time.",
+    "heroSubtitle": "Balera is a real-time online auction platform for hunting and selling the things you love, from gadgets to collectibles.",
     "explore": "Explore auctions",
     "startSelling": "Start selling",
     "endingSoon": "Ending soon",
@@ -36,8 +38,8 @@
     "statLive": "Live auctions",
     "statBids": "Total bids",
     "statTypes": "Auction formats",
-    "heroTitleLead": "Win what you love,",
-    "heroTitleMark": "fairly.",
+    "heroTitleLead": "Find your favorite.",
+    "heroTitleMark": "Three ways to win.",
     "formatsNote": "pick your style",
     "formatsLead": "Three ways to win,",
     "formatsMark": "one place.",
@@ -110,13 +112,13 @@
     "reserveMet": "Reserve price met",
     "reserveNotMet": "Reserve price not met",
     "extended": "Extended {{count}}×",
-    "extendedToast": "Time extended! A bid landed in the final minute.",
+    "extendedToast": "Auction time extended.",
     "antiSnipingInfo": "Anti-sniping: a bid in the last 60 seconds extends the auction by 60 seconds.",
     "rules": "How it works"
   },
   "english": {
     "minNext": "Minimum next bid",
-    "placeBid": "Place bid",
+    "placeBid": "Place a bid",
     "yourBid": "Bid amount",
     "quickBid": "Quick bid",
     "leading": "You're leading!",
@@ -138,7 +140,7 @@
     "priceNow": "Price now",
     "nextDrop": "Drops {{amount}} in",
     "floor": "Floor price",
-    "buyAt": "Buy at {{price}}",
+    "buyAt": "Buy at this price · {{price}}",
     "progress": "Price drop",
     "sold": "Sold to {{name}} for {{price}}",
     "soldYou": "Congrats! You bought it for {{price}}",
@@ -146,16 +148,16 @@
     "dropInfo": "Drops {{amount}} every {{seconds}} seconds down to {{floor}}."
   },
   "sealed": {
-    "submit": "Submit sealed bid",
+    "submit": "Submit a sealed bid",
     "update": "Update bid",
     "yourSealed": "Your secret bid",
     "hiddenInfo": "Other bids stay hidden until the auction closes.",
-    "submitted": "Sealed bid saved",
+    "submitted": "Your sealed bid was received.",
     "reveal": "Bid reveal",
     "winner": "Winner",
     "pays": "Pays (second-highest bid)",
     "vickreyInfo": "Vickrey principle: the winner pays the second-highest bid, so bidding your true value is the best strategy.",
-    "youWon": "Congrats, you won!",
+    "youWon": "You won the auction!",
     "rank": "Rank"
   },
   "me": {
@@ -208,7 +210,7 @@
     "removePhoto": "Remove photo"
   },
   "auth": {
-    "title": "Sign in to Lelangin",
+    "title": "Sign in to Balera",
     "subtitle": "Prototype: any password works.",
     "email": "Email",
     "password": "Password",
@@ -254,7 +256,7 @@
     "note": "how does it work?",
     "titleLead": "From first click to",
     "titleMark": "the final gavel.",
-    "intro": "Scroll slowly. These four steps happen behind every auction on Lelangin — all real-time and fair for every bidder.",
+    "intro": "On Balera, auction rules and status are easy to follow from the first bid until the result is announced. Scroll slowly to see the four steps.",
     "start": "Start",
     "end": "Sold",
     "s1Tag": "Pick",
@@ -295,5 +297,20 @@
     "live": "Real-time updates from every auction",
     "bid": "placed a bid",
     "sealedBid": "sent a sealed bid"
+  },
+  "win": {
+    "moment": "The gavel falls. It’s yours!",
+    "confirmed": "You won the auction!",
+    "stamp": "yours!",
+    "pay": "View payment details",
+    "paidAt": "Final price"
+  },
+  "payment": {
+    "title": "Payment details",
+    "item": "Final price of the item",
+    "fee": "Service fee",
+    "total": "Total due",
+    "prototypeNote": "Prototype mode: payment methods will be available once the app is connected to the Balera backend.",
+    "backToAuction": "Back to auction"
   }
 }

@@ -119,7 +119,7 @@ export function EnglishPanel({
                 fullWidth
                 variant="secondary"
                 isPending={buyNow.isPending}
-                onPress={() => buyNow.mutate(undefined, { onSuccess: celebrate })}
+                onPress={() => buyNow.mutate()}
               >
                 {t('english.buyNow', { price: formatRupiah(auction.buyNowPrice) })}
               </Button>

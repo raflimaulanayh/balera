@@ -1,9 +1,8 @@
 import { Button, Chip, toast } from '@heroui/react'
 import { CrownIcon, EnvelopeSimpleIcon, LockKeyIcon, SealCheckIcon } from '@phosphor-icons/react'
 import { motion } from 'motion/react'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { celebrate } from '../../lib/celebrate'
 import { formatRupiah } from '../../lib/money'
 import type { AuctionDetail } from '../../services/auctionService'
 import { useSubmitSealed } from '../../services/queries'
@@ -23,10 +22,6 @@ export function SealedPanel({
   const { auction, myBid, sealedResult } = detail
   const [amount, setAmount] = useState(myBid?.amount ?? auction.startingPrice)
   const submit = useSubmitSealed(auction.id)
-  const wonReveal = !!user && sealedResult?.winnerId === user.id
-  useEffect(() => {
-    if (wonReveal) celebrate()
-  }, [wonReveal, auction.id])
 
   if (sealedResult) {
     const youWon = sealedResult.winnerId === user?.id
@@ -40,7 +35,6 @@ export function SealedPanel({
           <div
             className={`rounded-2xl p-4 ${youWon ? 'bg-success-soft text-success-soft-foreground' : 'bg-surface-secondary'}`}
           >
-            {youWon && <p className="mb-2 font-bold">🎉 {t('sealed.youWon')}</p>}
             <div className="grid grid-cols-2 gap-3 text-sm">
               <div>
                 <p className="text-xs opacity-70">{t('sealed.winner')}</p>

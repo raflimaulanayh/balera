@@ -2,7 +2,6 @@ import { Avatar, Button, toast } from '@heroui/react'
 import {
   ArrowCounterClockwiseIcon,
   FlaskIcon,
-  GavelIcon,
   HeartIcon,
   MagnifyingGlassIcon,
   MoonIcon,
@@ -18,6 +17,7 @@ import { useTranslation } from 'react-i18next'
 import { formatRupiah } from '../lib/money'
 import { useRealtime } from '../lib/realtime'
 import { useDb } from '../mocks/db'
+import { BaleraLogo } from './BaleraLogo'
 import { logout, useSession } from '../services/authService'
 import { keys } from '../services/queries'
 import { useTheme } from '../theme'
@@ -119,12 +119,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <div className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4">
           <Link
             to="/"
-            className="group flex items-center gap-2 text-xl font-extrabold tracking-[-0.04em]"
+            aria-label={t('common.appName')}
+            className="shrink-0 text-forest dark:text-paper"
           >
-            <span className="grid size-9 -rotate-6 place-items-center rounded-xl border-2 border-ink bg-lime text-ink shadow-[2px_2px_0_#0a0f0d] transition group-hover:rotate-6">
-              <GavelIcon weight="fill" />
-            </span>
-            {t('common.appName')}
+            <BaleraLogo className="h-6 w-auto sm:h-7" />
           </Link>
           <nav className="hidden items-center gap-1 lg:flex">
             <Link to="/auctions" className={navLink}>
@@ -220,15 +218,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <footer className="grid-forest mt-16 text-paper">
         <div className="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-12 sm:flex-row sm:items-end sm:justify-between">
           <div className="space-y-2">
-            <p className="flex items-center gap-2 text-2xl font-extrabold tracking-[-0.04em]">
-              <span className="grid size-9 -rotate-6 place-items-center rounded-xl border-2 border-ink bg-lime text-ink">
-                <GavelIcon weight="fill" />
-              </span>
-              {t('common.appName')}
+            <BaleraLogo className="h-10 w-auto text-paper" />
+            <p className="text-xs font-bold uppercase tracking-wider text-lime">
+              {t('common.descriptor')}
             </p>
-            <p className="script -rotate-1 text-2xl text-lime">{t('common.tagline')}</p>
+            <p className="font-display text-2xl font-extrabold">{t('common.tagline')}</p>
           </div>
-          <p className="text-xs text-paper/60">© 2026 {t('common.appName')}</p>
+          <div className="space-y-1 text-xs text-paper/60 sm:text-right">
+            <p className="script text-xl text-paper/80">{t('common.origin')}</p>
+            <p>© 2026 {t('common.appName')}</p>
+          </div>
         </div>
       </footer>
     </div>
