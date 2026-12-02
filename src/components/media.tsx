@@ -150,7 +150,7 @@ export function Gallery({
     return (
       <AuctionVisual
         category={category}
-        className="aspect-[4/3] rounded-3xl border-2 border-ink shadow-[6px_6px_0_var(--card-shadow)]"
+        className="aspect-[4/3] rounded-3xl border-2 border-ink shadow-[4px_4px_0_var(--ink-shadow)]"
       />
     )
   }
@@ -158,7 +158,7 @@ export function Gallery({
   return (
     <div className="space-y-3">
       <div
-        className="group/media relative aspect-[4/3] overflow-hidden rounded-3xl border-2 border-ink bg-surface-secondary shadow-[6px_6px_0_var(--card-shadow)]"
+        className="group/media relative aspect-[4/3] overflow-hidden rounded-3xl border-2 border-ink bg-surface-secondary shadow-[4px_4px_0_var(--ink-shadow)]"
         onKeyDown={(e) => {
           if (e.key === 'ArrowLeft') go(index - 1)
           if (e.key === 'ArrowRight') go(index + 1)
@@ -212,7 +212,7 @@ export function Gallery({
               onClick={() => go(i)}
               className={`aspect-square w-20 shrink-0 overflow-hidden rounded-xl border-2 transition sm:w-24 ${
                 i === index
-                  ? 'border-ink shadow-[3px_3px_0_#0a0f0d] ring-2 ring-lime ring-offset-2 ring-offset-background'
+                  ? 'border-ink shadow-[4px_4px_0_#0a0f0d] ring-2 ring-lime ring-offset-2 ring-offset-background'
                   : 'border-border opacity-70 hover:opacity-100'
               }`}
             >

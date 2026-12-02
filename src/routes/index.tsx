@@ -128,7 +128,7 @@ function Formats() {
               <Link
                 to="/auctions"
                 search={{ type }}
-                className={`grid-paper block h-full space-y-4 rounded-2xl border-2 border-ink p-6 text-ink shadow-[5px_5px_0_#0a0f0d] ${i === 1 ? 'bg-lime [--grid-line:rgb(10_15_13/0.08)]' : 'bg-white'}`}
+                className={`grid-paper block h-full space-y-4 rounded-2xl border-2 border-ink p-6 text-ink shadow-[4px_4px_0_#0a0f0d] ${i === 1 ? 'bg-lime [--grid-line:rgb(10_15_13/0.08)]' : 'bg-white'}`}
               >
                 <div className="flex items-center justify-between">
                   <span className="rounded-full border-2 border-ink bg-lime px-2.5 py-0.5 text-[11px] font-extrabold">

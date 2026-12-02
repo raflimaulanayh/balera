@@ -10,6 +10,7 @@ import {
 import { useRouter, type ErrorComponentProps } from '@tanstack/react-router'
 import { motion } from 'motion/react'
 import { useTranslation } from 'react-i18next'
+import { BaleraMark } from './BaleraLogo'
 import { Marker, ScriptNote } from './brand'
 import { LinkButton } from './LinkButton'
 
@@ -49,7 +50,7 @@ function StatusLayout({
           initial={{ opacity: 0, y: 40, rotate: 8 }}
           animate={{ opacity: 1, y: 0, rotate: -3 }}
           transition={{ type: 'spring', stiffness: 110, damping: 13 }}
-          className="grid-paper relative rounded-3xl border-2 border-ink bg-white p-8 text-ink shadow-[8px_8px_0_#0a0f0d]"
+          className="grid-paper relative rounded-3xl border-2 border-ink bg-white p-8 text-ink shadow-[4px_4px_0_#0a0f0d]"
         >
           <span className="inline-block rounded-full border-2 border-ink bg-lime px-3 py-0.5 text-xs font-extrabold">
             {code}
@@ -59,11 +60,11 @@ function StatusLayout({
         </motion.div>
         <motion.div
           initial={{ opacity: 0, scale: 0.6, rotate: -30 }}
-          animate={{ opacity: 1, scale: 1, rotate: 12 }}
+          animate={{ opacity: 1, scale: 1, rotate: 3 }}
           transition={{ type: 'spring', stiffness: 200, damping: 12, delay: 0.3 }}
-          className="absolute -right-4 -top-6 grid size-16 place-items-center rounded-2xl border-2 border-ink bg-lime text-ink shadow-[4px_4px_0_#0a0f0d]"
+          className="absolute -right-4 -top-6 drop-shadow-[4px_4px_0_#0a0f0d]"
         >
-          <GavelIcon weight="fill" className="size-8" />
+          <BaleraMark className="size-16" />
         </motion.div>
       </div>
     </section>

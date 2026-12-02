@@ -9,11 +9,13 @@ import type { AuctionSummary } from '../services/auctionService'
 import { Countdown, StatusChip, TypeChip } from './auction-bits'
 import { CardCarousel } from './media'
 import { AnimatedPrice } from './motion/AnimatedPrice'
-import { TiltCard } from './motion/TiltCard'
+import { WinStamp } from '../features/auctions/WinMoment'
+import { useSession } from '../services/authService'
 
 export function AuctionCard({ auction }: { auction: AuctionSummary }) {
   const { t } = useTranslation()
   const now = useNow()
+  const userId = useSession((s) => s.user?.id)
   const status = auctionStatus(auction, now)
   const price = auction.type === 'dutch' ? dutchPrice(auction, now) : auction.currentPrice
   const priceLabel =
@@ -31,52 +33,52 @@ export function AuctionCard({ auction }: { auction: AuctionSummary }) {
       params={{ auctionId: auction.id }}
       className="group block h-full"
     >
-      <TiltCard className="h-full">
-        <Card className="h-full overflow-hidden p-0 transition-shadow duration-300 group-hover:shadow-2xl ">
-          <div className="relative">
-            <CardCarousel
-              images={auction.images}
-              category={auction.category}
-              alt={auction.title}
-              className="aspect-[4/3] border-b-2 border-ink"
-            />
-            <div className="absolute left-3 top-3 flex gap-1.5 rounded-full bg-background/90 backdrop-blur">
-              <StatusChip auction={auction} />
-            </div>
-            <div className="absolute right-3 top-3 rounded-full bg-background/90 backdrop-blur">
-              <TypeChip type={auction.type} />
-            </div>
+      {/* Brand rule: prices stay upright, so the hover lifts the card instead of tilting it. */}
+      <Card className="h-full overflow-hidden p-0 transition duration-200 group-hover:-translate-x-0.5 group-hover:-translate-y-0.5 group-hover:shadow-[6px_6px_0_var(--ink-shadow)]">
+        <div className="relative">
+          <CardCarousel
+            images={auction.images}
+            category={auction.category}
+            alt={auction.title}
+            className="aspect-[4/3] border-b-2 border-ink"
+          />
+          {userId && auction.wonBy === userId && <WinStamp size="sm" />}
+          <div className="absolute left-3 top-3 flex gap-1.5 rounded-full bg-background/90 backdrop-blur">
+            <StatusChip auction={auction} />
           </div>
-          <Card.Content className="gap-3 p-4">
-            <p className="line-clamp-2 min-h-10 text-sm font-semibold leading-snug">
-              {auction.title}
-            </p>
-            <div className="flex items-end justify-between gap-2">
-              <div>
-                <p className="text-xs text-muted">{priceLabel}</p>
-                <p className="text-lg font-bold">
-                  <AnimatedPrice value={price} />
-                </p>
-              </div>
-              {auction.type !== 'dutch' && (
-                <p className="flex items-center gap-1 text-xs text-muted">
-                  <GavelIcon />
-                  {t('auction.bids', { count: auction.bidCount })}
-                </p>
-              )}
+          <div className="absolute right-3 top-3 rounded-full bg-background/90 backdrop-blur">
+            <TypeChip type={auction.type} />
+          </div>
+        </div>
+        <Card.Content className="gap-3 p-4">
+          <p className="line-clamp-2 min-h-10 text-sm font-semibold leading-snug">
+            {auction.title}
+          </p>
+          <div className="flex items-end justify-between gap-2">
+            <div>
+              <p className="text-xs text-muted">{priceLabel}</p>
+              <p className="text-lg font-bold">
+                <AnimatedPrice value={price} />
+              </p>
             </div>
-            {status !== 'ended' && (
-              <div className="flex items-center justify-between rounded-lg bg-surface-secondary px-3 py-2 text-xs">
-                <span className="flex items-center gap-1.5 text-muted">
-                  <ClockIcon weight="bold" />
-                  {status === 'upcoming' ? t('auction.startsIn') : t('auction.endsIn')}
-                </span>
-                <Countdown auction={auction} />
-              </div>
+            {auction.type !== 'dutch' && (
+              <p className="flex items-center gap-1 text-xs text-muted">
+                <GavelIcon />
+                {t('auction.bids', { count: auction.bidCount })}
+              </p>
             )}
-          </Card.Content>
-        </Card>
-      </TiltCard>
+          </div>
+          {status !== 'ended' && (
+            <div className="flex items-center justify-between rounded-lg bg-surface-secondary px-3 py-2 text-xs">
+              <span className="flex items-center gap-1.5 text-muted">
+                <ClockIcon weight="bold" />
+                {status === 'upcoming' ? t('auction.startsIn') : t('auction.endsIn')}
+              </span>
+              <Countdown auction={auction} />
+            </div>
+          )}
+        </Card.Content>
+      </Card>
     </Link>
   )
 }

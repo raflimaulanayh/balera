@@ -19,7 +19,7 @@ const STEPS = ['01', '02', '03', '04'] as const
 function StepVisual({ step }: { step: number }) {
   const { t } = useTranslation()
   const bubble =
-    'rounded-xl border-2 border-ink px-3 py-2 text-sm font-bold shadow-[3px_3px_0_#0a0f0d]'
+    'rounded-xl border-2 border-ink px-3 py-2 text-sm font-bold shadow-[4px_4px_0_#0a0f0d]'
 
   if (step === 0) {
     const rows = [
@@ -84,7 +84,7 @@ function StepVisual({ step }: { step: number }) {
   if (step === 2) {
     return (
       <div className="flex flex-col items-center gap-4">
-        <div className="relative rounded-2xl border-2 border-ink bg-ink px-6 py-4 font-extrabold text-lime shadow-[4px_4px_0_#d6ee30]">
+        <div className="relative rounded-2xl border-2 border-ink bg-ink px-6 py-4 font-extrabold text-lime shadow-[4px_4px_0_#0a0f0d]">
           <span className="flex items-center gap-2 text-4xl tabular">
             <TimerIcon weight="bold" /> 00:00:12
           </span>
@@ -108,7 +108,7 @@ function StepVisual({ step }: { step: number }) {
         initial={{ scale: 2.2, opacity: 0, rotate: -25 }}
         animate={{ scale: 1, opacity: 1, rotate: -8 }}
         transition={{ type: 'spring', stiffness: 220, damping: 14 }}
-        className="rounded-2xl border-4 border-ink bg-lime px-8 py-3 text-5xl font-extrabold tracking-[-0.04em] text-ink shadow-[6px_6px_0_#0a0f0d]"
+        className="rounded-2xl border-4 border-ink bg-lime px-8 py-3 text-5xl font-extrabold tracking-[-0.04em] text-ink shadow-[4px_4px_0_#0a0f0d]"
       >
         SOLD!
       </motion.div>
@@ -202,7 +202,7 @@ export function HowItWorks() {
               </span>
             </div>
 
-            <div className="grid-paper relative min-h-[22rem] overflow-hidden rounded-3xl border-2 border-ink bg-[#fbfcf7] p-8 text-ink shadow-[6px_6px_0_var(--card-shadow)]">
+            <div className="grid-paper relative min-h-[22rem] overflow-hidden rounded-3xl border-2 border-ink bg-[#fbfcf7] p-8 text-ink shadow-[4px_4px_0_var(--ink-shadow)]">
               <div className="mb-8 flex items-center justify-between">
                 <p className="flex items-baseline gap-2">
                   <span className="text-4xl font-extrabold tracking-[-0.04em]">

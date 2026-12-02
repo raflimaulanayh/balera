@@ -133,7 +133,7 @@ function TiltedCard({
       animate={ctx.active ? { opacity: 1, y: 0, rotate } : hidden}
       transition={{ type: 'spring', stiffness: 110, damping: 14, delay: 0.25 + delay }}
       whileHover={{ rotate: 0, scale: 1.03 }}
-      className={`rounded-2xl border-2 border-ink bg-white text-ink shadow-[5px_5px_0_#0a0f0d] ${className}`}
+      className={`rounded-2xl border-2 border-ink bg-white text-ink shadow-[4px_4px_0_#0a0f0d] ${className}`}
     >
       {children}
     </motion.div>
@@ -247,7 +247,7 @@ function EndingSlide({ auction }: { auction: AuctionSummary }) {
             <AnimatedPrice value={auction.currentPrice} from={auction.startingPrice} />
           </p>
         </div>
-        <div className="rounded-2xl border-2 border-ink bg-ink px-4 py-3 text-lime shadow-[4px_4px_0_#d6ee30]">
+        <div className="rounded-2xl border-2 border-ink bg-ink px-4 py-3 text-lime shadow-[4px_4px_0_#0a0f0d]">
           <p className="flex items-center gap-1 text-xs font-bold text-paper/70">
             <TimerIcon weight="bold" /> {t('auction.endsIn')}
           </p>
@@ -302,7 +302,7 @@ function DutchSlide({ auction }: { auction: AuctionSummary }) {
       <h2 className="line-clamp-2 text-4xl font-extrabold leading-[1.02] tracking-[-0.04em] sm:text-5xl">
         {auction.title}
       </h2>
-      <p className="inline-flex items-center gap-2 rounded-full border-2 border-ink bg-white px-4 py-2 text-sm font-extrabold shadow-[3px_3px_0_#0a0f0d]">
+      <p className="inline-flex items-center gap-2 rounded-full border-2 border-ink bg-white px-4 py-2 text-sm font-extrabold shadow-[4px_4px_0_#0a0f0d]">
         <TrendDownIcon weight="bold" />
         {t('dutch.nextDrop', { amount: formatRupiah(auction.decrement ?? 0, true) })}
         <span className="tabular">{dropIn}s</span>
@@ -400,13 +400,13 @@ export function HeroSlider() {
   const py = useSpring(useMotionValue(0), { stiffness: 60, damping: 20 })
 
   const arrow =
-    'absolute top-1/2 z-10 hidden size-11 -translate-y-1/2 place-items-center rounded-full border-2 border-ink bg-white text-ink opacity-0 shadow-[3px_3px_0_#0a0f0d] transition group-hover:opacity-100 sm:grid'
+    'absolute top-1/2 z-10 hidden size-11 -translate-y-1/2 place-items-center rounded-full border-2 border-ink bg-white text-ink opacity-0 shadow-[4px_4px_0_#0a0f0d] transition group-hover:opacity-100 sm:grid'
 
   return (
     <section
       aria-roledescription="carousel"
       aria-label={t('hero.label')}
-      className="group relative overflow-hidden rounded-[2rem] border-2 border-ink shadow-[6px_6px_0_#0a0f0d] dark:shadow-[6px_6px_0_#000]"
+      className="group relative overflow-hidden rounded-[2rem] border-2 border-ink shadow-[4px_4px_0_#0a0f0d] dark:shadow-[4px_4px_0_#000]"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => {
         setPaused(false)

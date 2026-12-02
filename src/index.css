@@ -47,7 +47,6 @@
   --brand: #1d6b48;
   --ink-line: #0a0f0d;
   --ink-shadow: #0a0f0d;
-  --card-shadow: #dde7de;
   --grid-line: color-mix(in oklab, #122922 7%, transparent);
 }
 
@@ -78,7 +77,6 @@
   --brand: #c9ff5c;
   --ink-line: #35594a;
   --ink-shadow: #000000;
-  --card-shadow: #030605;
   --grid-line: color-mix(in oklab, #c9ff5c 6%, transparent);
 }
 
@@ -107,7 +105,7 @@ h3,
 .button {
   font-weight: 800;
   border: 2px solid var(--ink-line);
-  box-shadow: 3px 3px 0 var(--ink-shadow);
+  box-shadow: 4px 4px 0 var(--ink-shadow);
   transition:
     transform 0.15s ease,
     box-shadow 0.15s ease,
@@ -115,11 +113,11 @@ h3,
 }
 .button:hover:not([data-disabled]) {
   transform: translate(-1px, -1px);
-  box-shadow: 4px 4px 0 var(--ink-shadow);
+  box-shadow: 5px 5px 0 var(--ink-shadow);
 }
 .button[data-pressed]:not([data-disabled]),
 .button:active:not([data-disabled]) {
-  transform: translate(2px, 2px);
+  transform: translate(3px, 3px);
   box-shadow: 1px 1px 0 var(--ink-shadow);
 }
 .button--secondary,
@@ -137,7 +135,8 @@ h3,
 
 .card {
   border: 2px solid var(--ink-line);
-  box-shadow: 6px 6px 0 var(--card-shadow);
+  /* Brand rule: 2px outline + 4px hard shadow, bottom-right. */
+  box-shadow: 4px 4px 0 var(--ink-shadow);
 }
 .card--secondary {
   background: var(--surface-secondary);

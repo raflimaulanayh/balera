@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Countdown, TypeChip } from '../../components/auction-bits'
 import { AuctionThumb } from '../../components/media'
+import { WinStamp } from '../../features/auctions/WinMoment'
 import { EmptyState } from '../../components/AuctionCard'
 import { requireAuth } from '../../lib/guard'
 import { formatRupiah } from '../../lib/money'
@@ -67,12 +68,15 @@ function MyBidsPage() {
                 params={{ auctionId: auction.id }}
                 className="flex items-center gap-4 rounded-2xl border border-border bg-surface p-3 transition hover:border-foreground"
               >
-                <AuctionThumb
-                  images={auction.images}
-                  category={auction.category}
-                  alt={auction.title}
-                  className="size-20 shrink-0 rounded-xl border-2 border-ink"
-                />
+                <div className="relative shrink-0">
+                  <AuctionThumb
+                    images={auction.images}
+                    category={auction.category}
+                    alt={auction.title}
+                    className="size-20 rounded-xl border-2 border-ink"
+                  />
+                  {state === 'won' && <WinStamp size="xs" />}
+                </div>
                 <div className="min-w-0 flex-1 space-y-1">
                   <p className="truncate font-semibold">{auction.title}</p>
                   <div className="flex flex-wrap items-center gap-2">

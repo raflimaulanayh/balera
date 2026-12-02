@@ -9,6 +9,7 @@ import {
   minNextBid,
   resolveProxies,
   resolveSealed,
+  winnerOf,
 } from '../lib/auction-rules'
 import { realtime } from '../lib/realtime'
 import { useDb } from '../mocks/db'
@@ -47,12 +48,14 @@ export interface AuctionFilters {
 export interface AuctionSummary extends Auction {
   bidCount: number
   displayPrice: number
+  /** Confirmed winner once the auction is over (drives the lime "sold" stamp on cards). */
+  wonBy?: string
 }
 
 function summarize(a: Auction, bids: Bid[], now: number): AuctionSummary {
-  const bidCount = bids.filter((b) => b.auctionId === a.id).length
+  const own = bids.filter((b) => b.auctionId === a.id)
   const displayPrice = a.type === 'dutch' ? dutchPrice(a, now) : a.currentPrice
-  return { ...a, bidCount, displayPrice }
+  return { ...a, bidCount: own.length, displayPrice, wonBy: winnerOf(a, own, now) }
 }
 
 export async function listAuctions(filters: AuctionFilters = {}): Promise<AuctionSummary[]> {

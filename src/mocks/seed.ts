@@ -115,6 +115,9 @@ const PHOTOS: Record<string, string[]> = {
 const photo = (path: string) =>
   `https://images.unsplash.com/${path}?w=900&q=75&auto=format&fit=crop`
 
+/** Seeded auctions that represent past sales and should stay sold. */
+export const HISTORY_IDS = new Set(['keris-luk-9', 'koin-voc-1790', 'leica-m6', 'airpods-max'])
+
 const MIN = 60_000
 const HOUR = 60 * MIN
 

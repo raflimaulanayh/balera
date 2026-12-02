@@ -4,6 +4,7 @@ import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { z } from 'zod'
+import { BaleraMark } from '../components/BaleraLogo'
 import { DEMO_USERS } from '../mocks/seed'
 import { login } from '../services/authService'
 
@@ -36,6 +37,7 @@ function LoginPage() {
     <div className="mx-auto grid max-w-4xl gap-6 md:grid-cols-2">
       <Card className="p-6 sm:p-8">
         <Card.Header className="mb-2 gap-1.5">
+          <BaleraMark className="mb-2 size-12 drop-shadow-[3px_3px_0_#0a0f0d]" />
           <Card.Title className="text-2xl font-bold">{t('auth.title')}</Card.Title>
           <Card.Description>{t('auth.subtitle')}</Card.Description>
         </Card.Header>

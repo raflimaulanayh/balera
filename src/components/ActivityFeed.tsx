@@ -45,7 +45,7 @@ export function ActivityFeed() {
             <Link
               to="/auctions/$auctionId"
               params={{ auctionId: auction.id }}
-              className="flex items-center gap-4 rounded-2xl border-2 border-ink bg-surface p-3 shadow-[4px_4px_0_var(--card-shadow)] transition hover:-translate-y-0.5"
+              className="flex items-center gap-4 rounded-2xl border-2 border-ink bg-surface p-3 shadow-[4px_4px_0_var(--ink-shadow)] transition hover:-translate-y-0.5"
             >
               <AuctionThumb
                 images={auction.images}

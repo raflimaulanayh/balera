@@ -104,3 +104,13 @@ export function reserveMet(auction: Auction, bidCount: number): boolean {
   if (!auction.reservePrice) return true
   return bidCount > 0 && auction.currentPrice >= auction.reservePrice
 }
+
+/** Confirmed winner of an auction for all three formats, or undefined if none (yet). */
+export function winnerOf(auction: Auction, bids: Bid[], now: number): string | undefined {
+  const ended = auctionStatus(auction, now) === 'ended'
+  if (auction.type === 'sealed') return ended ? resolveSealed(auction, bids).winnerId : undefined
+  if (auction.soldAt) return auction.winnerId
+  if (auction.type !== 'english' || !ended) return undefined
+  if (auction.reservePrice && auction.currentPrice < auction.reservePrice) return undefined
+  return auction.winnerId ?? [...bids].sort((a, b) => b.at - a.at)[0]?.userId
+}
