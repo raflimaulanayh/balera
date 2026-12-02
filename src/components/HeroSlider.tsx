@@ -10,6 +10,7 @@ import {
 } from '@phosphor-icons/react'
 import {
   motion,
+  useInView,
   useMotionValue,
   useReducedMotion,
   useSpring,
@@ -157,15 +158,18 @@ function BrandSlide({ liveCount }: { liveCount: number }) {
   const { t } = useTranslation()
   const ctx = useContext(SlideContext)!
   const show3d = useDesktop3d()
+  // Only render the WebGL scene while the hero is actually on screen.
+  const sceneRef = useRef<HTMLDivElement>(null)
+  const onScreen = useInView(sceneRef)
   return (
     <SlideFrame
       tone="dark"
       surface="grid-forest"
       aside={
         show3d ? (
-          <div className="relative -my-10">
+          <div ref={sceneRef} className="relative -my-10">
             <Suspense fallback={<div className="h-[22rem]" />}>
-              <GavelScene active={ctx.active} />
+              <GavelScene active={ctx.active && onScreen} />
             </Suspense>
             <p className="script absolute bottom-3 right-6 -rotate-3 text-xl text-lime">
               {t('hero.tapGavel')}
