@@ -40,7 +40,7 @@ function MyBidsPage() {
   ]
 
   return (
-    <div className="mx-auto max-w-4xl space-y-6">
+    <div className="space-y-6">
       <h1 className="text-3xl font-extrabold tracking-tight">{t('me.bidsTitle')}</h1>
       <div className="inline-flex rounded-full border border-border bg-surface p-1">
         {tabs.map(([id, label]) => (
