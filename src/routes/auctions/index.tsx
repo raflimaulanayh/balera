@@ -1,4 +1,4 @@
-import { Skeleton, cn } from '@heroui/react'
+import { ListBox, Select, Skeleton, cn } from '@heroui/react'
 import { FunnelSimpleIcon } from '@phosphor-icons/react'
 import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
@@ -112,17 +112,29 @@ function AuctionsPage() {
               </Pill>
             ))}
           </div>
-          <select
+          <Select
+            aria-label={t('list.sortEnding')}
+            className="w-48 shrink-0"
             value={search.sort ?? 'ending'}
-            onChange={(e) => set({ sort: e.target.value as Search['sort'] })}
-            className="h-9 rounded-xl border border-field-border bg-surface px-3 text-sm outline-none focus:border-focus dark:bg-field"
+            onChange={(value) => {
+              if (value) set({ sort: String(value) as Search['sort'] })
+            }}
           >
-            {sorts.map(([value, label]) => (
-              <option key={value} value={value}>
-                {label}
-              </option>
-            ))}
-          </select>
+            <Select.Trigger className="h-9 rounded-xl border border-field-border bg-surface text-sm dark:bg-field">
+              <Select.Value />
+              <Select.Indicator />
+            </Select.Trigger>
+            <Select.Popover>
+              <ListBox>
+                {sorts.map(([value, label]) => (
+                  <ListBox.Item key={value} id={value} textValue={label}>
+                    {label}
+                    <ListBox.ItemIndicator />
+                  </ListBox.Item>
+                ))}
+              </ListBox>
+            </Select.Popover>
+          </Select>
         </div>
       </div>
 
