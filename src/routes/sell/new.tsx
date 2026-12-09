@@ -1,4 +1,4 @@
-import { Button, Card, Input, Label, TextArea, TextField, toast } from '@heroui/react'
+import { Button, Card, Input, Label, TextArea, TextField, cn, toast } from '@heroui/react'
 import { ArrowLeftIcon, ArrowRightIcon, CheckIcon, RocketLaunchIcon } from '@phosphor-icons/react'
 import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import { useState } from 'react'
@@ -12,21 +12,12 @@ import { requireAuth } from '../../lib/guard'
 import { formatRupiah } from '../../lib/money'
 import { useSession } from '../../services/authService'
 import { useCreateAuction } from '../../services/queries'
-import type { AuctionType, Category, NewAuctionInput } from '../../types'
+import { CATEGORIES, type AuctionType, type NewAuctionInput } from '../../types'
 
 export const Route = createFileRoute('/sell/new')({
   beforeLoad: requireAuth,
   component: CreateAuctionPage,
 })
-
-const CATEGORIES: Category[] = [
-  'electronics',
-  'watches',
-  'art',
-  'vehicles',
-  'collectibles',
-  'fashion',
-]
 
 function CreateAuctionPage() {
   const { t } = useTranslation()
@@ -93,18 +84,19 @@ function CreateAuctionPage() {
         {steps.map((label, i) => (
           <li key={label} className="flex flex-1 items-center gap-2">
             <span
-              className={`grid size-8 shrink-0 place-items-center rounded-full text-sm font-bold ${
-                i < step
-                  ? 'bg-success text-success-foreground'
-                  : i === step
-                    ? 'bg-accent text-accent-foreground'
-                    : 'bg-surface-secondary text-muted'
-              }`}
+              className={cn(
+                'grid size-8 shrink-0 place-items-center rounded-full text-sm font-bold',
+                {
+                  'bg-success text-success-foreground': i < step,
+                  'bg-accent text-accent-foreground': i === step,
+                  'bg-surface-secondary text-muted': i > step,
+                },
+              )}
             >
               {i < step ? <CheckIcon weight="bold" /> : i + 1}
             </span>
             <span
-              className={`hidden text-sm font-medium sm:inline ${i === step ? '' : 'text-muted'}`}
+              className={cn('hidden text-sm font-medium sm:inline', i !== step && 'text-muted')}
             >
               {label}
             </span>
@@ -125,17 +117,28 @@ function CreateAuctionPage() {
                   return (
                     <button
                       key={type}
+                      type="button"
+                      aria-pressed={active}
                       onClick={() => patch({ type })}
-                      className={`space-y-2 rounded-2xl border-2 p-4 text-left transition ${
+                      className={cn(
+                        'flex h-full flex-col items-start gap-2 rounded-2xl border-2 p-4 text-left transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus',
                         active
-                          ? 'border-foreground bg-accent-soft'
-                          : 'border-border hover:border-foreground/50'
-                      }`}
+                          ? 'border-brand bg-surface-secondary'
+                          : 'border-border bg-surface hover:border-field-border',
+                      )}
                     >
-                      <TypeIcon
-                        weight="duotone"
-                        className={`size-7 ${active ? 'text-brand' : 'text-muted'}`}
-                      />
+                      <div className="flex w-full items-start justify-between gap-2">
+                        <TypeIcon
+                          weight="duotone"
+                          className={cn('size-7', active ? 'text-brand' : 'text-muted')}
+                          aria-hidden="true"
+                        />
+                        {active && (
+                          <span className="grid size-6 place-items-center rounded-full bg-accent text-accent-foreground">
+                            <CheckIcon size={14} weight="bold" aria-hidden="true" />
+                          </span>
+                        )}
+                      </div>
                       <p className="font-semibold">{t(`type.${type}`)}</p>
                       <p className="text-xs text-muted">{t(`type.${type}Desc`)}</p>
                     </button>
@@ -154,7 +157,7 @@ function CreateAuctionPage() {
                 isInvalid={showErrors && form.title.trim().length < 3}
               >
                 <Label>{t('seller.itemTitle')}</Label>
-                <Input variant="secondary" placeholder="Canon EOS R6 Mark II" />
+                <Input placeholder="Canon EOS R6 Mark II" />
               </TextField>
               <TextField
                 value={form.description}
@@ -162,7 +165,7 @@ function CreateAuctionPage() {
                 isInvalid={showErrors && !form.description.trim()}
               >
                 <Label>{t('seller.itemDesc')}</Label>
-                <TextArea variant="secondary" rows={4} />
+                <TextArea rows={4} />
               </TextField>
               <div className="space-y-1.5">
                 <p className="text-sm font-medium">{t('seller.itemCategory')}</p>
@@ -170,12 +173,15 @@ function CreateAuctionPage() {
                   {CATEGORIES.map((category) => (
                     <button
                       key={category}
+                      type="button"
+                      aria-pressed={form.category === category}
                       onClick={() => patch({ category })}
-                      className={`rounded-full border px-3.5 py-1.5 text-sm font-medium transition ${
+                      className={cn(
+                        'rounded-full border px-3.5 py-1.5 text-sm font-medium transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus',
                         form.category === category
-                          ? 'border-ink bg-accent text-accent-foreground shadow-[2px_2px_0_#0a0f0d]'
-                          : 'border-border text-muted'
-                      }`}
+                          ? 'border-ink bg-accent text-accent-foreground shadow-[2px_2px_0_var(--ink-shadow)]'
+                          : 'border-field-border text-muted hover:bg-surface-secondary',
+                      )}
                     >
                       {t(`category.${category}`)}
                     </button>
@@ -203,7 +209,7 @@ function CreateAuctionPage() {
                   min={1}
                   value={form.durationMin}
                   onChange={(e) => patch({ durationMin: Number(e.target.value) })}
-                  className="h-11 w-full rounded-xl border border-border bg-field px-3 font-semibold outline-none focus:border-foreground"
+                  className="h-11 w-full rounded-xl border border-border bg-field px-3 font-semibold outline-none focus:border-foreground dark:border-field-border dark:focus:border-focus"
                 />
               </label>
               {form.type === 'english' && (
@@ -243,7 +249,7 @@ function CreateAuctionPage() {
                       min={5}
                       value={form.intervalSec}
                       onChange={(e) => patch({ intervalSec: Number(e.target.value) })}
-                      className="h-11 w-full rounded-xl border border-border bg-field px-3 font-semibold outline-none focus:border-foreground"
+                      className="h-11 w-full rounded-xl border border-border bg-field px-3 font-semibold outline-none focus:border-foreground dark:border-field-border dark:focus:border-focus"
                     />
                   </label>
                 </>
@@ -293,7 +299,7 @@ function CreateAuctionPage() {
           )}
         </Card.Content>
         <Card.Footer className="justify-between pt-4">
-          <Button variant="ghost" isDisabled={step === 0} onPress={() => setStep((s) => s - 1)}>
+          <Button variant="outline" isDisabled={step === 0} onPress={() => setStep((s) => s - 1)}>
             <ArrowLeftIcon /> {t('common.back')}
           </Button>
           {step < 3 ? (

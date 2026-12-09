@@ -1,4 +1,4 @@
-import { Avatar, Button, Card, Chip, Skeleton, toast } from '@heroui/react'
+import { Avatar, Button, Card, Chip, Skeleton, cn, toast } from '@heroui/react'
 import {
   ArrowLeftIcon,
   ClockCounterClockwiseIcon,
@@ -47,10 +47,10 @@ function PriceBlock({ detail }: { detail: AuctionDetail }) {
   }
 
   return (
-    <div className="grid grid-cols-2 gap-4">
-      <div>
+    <div className="grid gap-4 min-[420px]:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+      <div className="min-w-0">
         <p className="text-xs text-muted">{label}</p>
-        <p className="relative text-3xl font-extrabold tracking-tight">
+        <p className="relative break-words text-2xl font-extrabold tracking-tight sm:text-3xl">
           <span key={price} aria-hidden className="flash absolute inset-0 -mx-1 rounded-md" />
           <AnimatedPrice
             className="relative"
@@ -59,9 +59,9 @@ function PriceBlock({ detail }: { detail: AuctionDetail }) {
           />
         </p>
       </div>
-      <div className="text-right">
-        <p className="flex items-center justify-end gap-1 text-xs text-muted">
-          <TimerIcon />
+      <div className="min-[420px]:text-right">
+        <p className="flex items-center gap-1 text-xs text-muted min-[420px]:justify-end">
+          <TimerIcon aria-hidden="true" />
           {status === 'upcoming'
             ? t('auction.startsIn')
             : status === 'live'
@@ -121,7 +121,7 @@ function BidHistory({ detail }: { detail: AuctionDetail }) {
       : detail.bids
 
   return (
-    <Card>
+    <Card className="order-3 lg:order-none">
       <Card.Header className="flex-row items-center justify-between">
         <Card.Title className="flex items-center gap-2">
           <ClockCounterClockwiseIcon weight="bold" /> {t('auction.history')}
@@ -140,7 +140,7 @@ function BidHistory({ detail }: { detail: AuctionDetail }) {
             {rows.slice(0, 12).map((b, i) => (
               <li
                 key={b.id}
-                className={`flex items-center justify-between py-2.5 ${i === 0 ? 'flash' : ''}`}
+                className={cn('flex items-center justify-between py-2.5', i === 0 && 'flash')}
               >
                 <span className="flex items-center gap-2.5 text-sm">
                   <Avatar size="sm" color={b.userId === user?.id ? 'accent' : 'default'}>
@@ -160,7 +160,7 @@ function BidHistory({ detail }: { detail: AuctionDetail }) {
                     </span>
                   </span>
                 </span>
-                <span className={`tabular text-sm font-bold ${i === 0 ? 'text-success' : ''}`}>
+                <span className={cn('tabular text-sm font-bold', i === 0 && 'text-success')}>
                   {formatRupiah(b.amount)}
                 </span>
               </li>
@@ -230,13 +230,13 @@ function AuctionPage() {
       >
         <ArrowLeftIcon /> {t('common.back')}
       </Link>
-      <div className="grid gap-8 lg:grid-cols-[1.2fr_1fr]">
-        <div className="space-y-6 lg:sticky lg:top-24 lg:self-start">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:gap-8">
+        <div className="contents lg:sticky lg:top-24 lg:block lg:min-w-0 lg:self-start lg:space-y-6">
           <div className="relative">
             <Gallery images={auction.images} category={auction.category} alt={auction.title} />
             {won && <WinStamp />}
           </div>
-          <Card>
+          <Card className="order-2 lg:order-none">
             <Card.Header>
               <Card.Title>{t('auction.description')}</Card.Title>
             </Card.Header>
@@ -253,8 +253,8 @@ function AuctionPage() {
           </Card>
         </div>
 
-        <div className="space-y-6">
-          <Card className="p-5 sm:p-6">
+        <div className="contents lg:block lg:min-w-0 lg:space-y-6">
+          <Card className="order-1 p-5 sm:p-6 lg:order-none">
             <Card.Header className="gap-3">
               <div className="flex flex-wrap items-center gap-2">
                 <StatusChip auction={auction} />
@@ -273,7 +273,10 @@ function AuctionPage() {
             <Card.Content className="gap-5">
               <PriceBlock detail={detail} />
               {auction.type === 'english' && live && (
-                <p className="text-xs text-muted">⏱ {t('auction.antiSnipingInfo')}</p>
+                <p className="flex items-start gap-2 text-xs text-muted">
+                  <TimerIcon className="mt-0.5 shrink-0" aria-hidden="true" />
+                  {t('auction.antiSnipingInfo')}
+                </p>
               )}
               {won ? (
                 <WinMoment detail={detail} />
@@ -283,14 +286,14 @@ function AuctionPage() {
               {panel}
               {user && (
                 <Button
-                  variant={detail.watched ? 'secondary' : 'ghost'}
+                  variant="outline"
                   fullWidth
+                  aria-label={t('auction.watch')}
+                  aria-pressed={detail.watched}
+                  isPending={toggleWatch.isPending}
                   onPress={() => toggleWatch.mutate()}
                 >
-                  <HeartIcon
-                    weight={detail.watched ? 'fill' : 'regular'}
-                    className={detail.watched ? 'text-danger' : ''}
-                  />
+                  <HeartIcon weight={detail.watched ? 'fill' : 'regular'} aria-hidden="true" />
                   {detail.watched ? t('auction.watching') : t('auction.watch')}
                 </Button>
               )}

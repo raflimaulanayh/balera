@@ -50,19 +50,19 @@ function StatusLayout({
           initial={{ opacity: 0, y: 40, rotate: 8 }}
           animate={{ opacity: 1, y: 0, rotate: -3 }}
           transition={{ type: 'spring', stiffness: 110, damping: 13 }}
-          className="grid-paper relative rounded-3xl border-2 border-ink bg-white p-8 text-ink shadow-[4px_4px_0_#0a0f0d]"
+          className="grid-paper relative rounded-3xl border-2 border-ink bg-white p-8 text-ink shadow-[var(--surface-shadow)] dark:border-border dark:bg-surface dark:text-foreground"
         >
-          <span className="inline-block rounded-full border-2 border-ink bg-lime px-3 py-0.5 text-xs font-extrabold">
+          <span className="inline-block rounded-full border-2 border-ink bg-lime px-3 py-0.5 text-xs font-extrabold text-ink">
             {code}
           </span>
           <p className="mt-4 text-[7rem] font-extrabold leading-none tracking-[-0.06em]">{code}</p>
-          <div className="mt-4 flex items-center gap-3 text-ink/70">{icon}</div>
+          <div className="mt-4 flex items-center gap-3 text-ink/70 dark:text-muted">{icon}</div>
         </motion.div>
         <motion.div
           initial={{ opacity: 0, scale: 0.6, rotate: -30 }}
           animate={{ opacity: 1, scale: 1, rotate: 3 }}
           transition={{ type: 'spring', stiffness: 200, damping: 12, delay: 0.3 }}
-          className="absolute -right-4 -top-6 drop-shadow-[4px_4px_0_#0a0f0d]"
+          className="absolute -right-4 -top-6 drop-shadow-[4px_4px_0_var(--ink-shadow)]"
         >
           <BaleraMark className="size-16" />
         </motion.div>
@@ -83,7 +83,9 @@ export function NotFoundPage() {
       icon={
         <>
           <MagnifyingGlassIcon weight="bold" className="size-6" />
-          <span className="script text-2xl text-ink/70">{t('page.notFoundCard')}</span>
+          <span className="font-script text-2xl font-semibold text-muted">
+            {t('page.notFoundCard')}
+          </span>
         </>
       }
       actions={
@@ -113,7 +115,9 @@ export function ErrorPage({ error, reset }: ErrorComponentProps) {
       icon={
         <>
           <WarningIcon weight="bold" className="size-6" />
-          <span className="script text-2xl text-ink/70">{t('page.errorCard')}</span>
+          <span className="font-script text-2xl font-semibold text-muted">
+            {t('page.errorCard')}
+          </span>
         </>
       }
       actions={

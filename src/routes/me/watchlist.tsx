@@ -18,7 +18,7 @@ function WatchlistPage() {
     <div className="space-y-6">
       <h1 className="text-3xl font-extrabold tracking-tight">{t('me.watchTitle')}</h1>
       {isPending ? (
-        <Skeleton className="h-80 rounded-2xl" />
+        <Skeleton className="h-80 rounded-3xl" />
       ) : data?.length ? (
         <AuctionGrid auctions={data} />
       ) : (

@@ -3,6 +3,11 @@
     "appName": "Balera",
     "tagline": "Barang incaran. Tiga cara menang.",
     "search": "Cari barang lelang…",
+    "navigation": "Navigasi utama",
+    "home": "Beranda",
+    "bidsNav": "Tawaran",
+    "account": "Akun",
+    "sellerDashboard": "Dasbor penjual",
     "auctions": "Lelang",
     "myBids": "Tawaran Saya",
     "watchlist": "Pantauan",
@@ -21,16 +26,17 @@
     "loading": "Memuat…",
     "by": "oleh {{name}}",
     "you": "Kamu",
-    "demoBanner": "Mode prototype — data dummy & bot penawar aktif",
     "prevPhoto": "Foto sebelumnya",
     "nextPhoto": "Foto berikutnya",
+    "openPhoto": "Perbesar foto {{number}}",
+    "closePhotos": "Tutup penampil foto",
     "descriptor": "Lelang online real-time",
     "origin": "Balera, dari Balai Lelang Nusantara."
   },
   "home": {
     "heroTitle": "Menangkan barang impianmu, secara adil.",
     "heroSubtitle": "Balera adalah platform lelang online real-time untuk berburu dan menjual barang incaran, dari gadget hingga barang koleksi.",
-    "explore": "Jelajahi lelang",
+    "explore": "Lihat lelang",
     "startSelling": "Mulai jual",
     "endingSoon": "Segera berakhir",
     "dutchLive": "Harga sedang turun",
@@ -74,7 +80,8 @@
     "art": "Seni",
     "vehicles": "Kendaraan",
     "collectibles": "Koleksi",
-    "fashion": "Fashion"
+    "fashion": "Fashion",
+    "other": "Lainnya"
   },
   "list": {
     "title": "Semua lelang",
@@ -207,6 +214,7 @@
     "photosHint": "foto pertama jadi cover",
     "cover": "Cover",
     "addPhoto": "Tambah foto",
+    "photoError": "Beberapa foto tidak bisa dibuka. Coba pakai file JPG atau PNG.",
     "removePhoto": "Hapus foto"
   },
   "auth": {

@@ -1,9 +1,10 @@
-import { Chip } from '@heroui/react'
+import { Chip, cn } from '@heroui/react'
 import {
   CarIcon,
   CoinsIcon,
   DeviceMobileIcon,
   EyeSlashIcon,
+  PackageIcon,
   PaintBrushIcon,
   TShirtIcon,
   TrendDownIcon,
@@ -23,6 +24,7 @@ const CATEGORY_ICON: Record<Category, Icon> = {
   vehicles: CarIcon,
   collectibles: CoinsIcon,
   fashion: TShirtIcon,
+  other: PackageIcon,
 }
 
 // Flat, earthy tints that sit well next to the forest/lime brand palette.
@@ -33,6 +35,7 @@ const CATEGORY_TINT: Record<Category, string> = {
   vehicles: 'bg-[#cfe0f5]',
   collectibles: 'bg-lime-soft',
   fashion: 'bg-[#e5d9f2]',
+  other: 'bg-surface-secondary',
 }
 
 export const TYPE_ICON: Record<AuctionType, Icon> = {
@@ -52,11 +55,15 @@ export function AuctionVisual({
   const CategoryIcon = CATEGORY_ICON[category]
   return (
     <div
-      className={`relative flex items-center justify-center overflow-hidden ${CATEGORY_TINT[category]} ${className}`}
+      className={cn(
+        'relative flex items-center justify-center overflow-hidden dark:bg-surface-secondary',
+        CATEGORY_TINT[category],
+        className,
+      )}
     >
-      <div className="absolute inset-0 [--grid-line:rgb(18_41_34/0.08)] grid-paper" />
-      <div className="relative grid size-2/5 max-h-32 max-w-32 -rotate-3 place-items-center rounded-2xl border-2 border-ink bg-white shadow-[4px_4px_0_#0a0f0d] transition-transform duration-300 group-hover:rotate-2">
-        <CategoryIcon weight="duotone" className="size-1/2 text-ink" />
+      <div className="absolute inset-0 [--grid-line:rgb(18_41_34/0.08)] grid-paper dark:[--grid-line:inherit]" />
+      <div className="relative grid size-2/5 max-h-32 max-w-32 -rotate-3 place-items-center rounded-2xl border-2 border-ink bg-white shadow-[var(--surface-shadow)] transition-transform duration-300 group-hover:rotate-2 dark:border-border dark:bg-surface">
+        <CategoryIcon weight="duotone" className="size-1/2 text-ink dark:text-brand" />
       </div>
     </div>
   )
@@ -114,7 +121,11 @@ export function Countdown({ auction, large = false }: { auction: Auction; large?
       : `${pad(hours)}:${pad(minutes)}:${pad(seconds)}`
   return (
     <span
-      className={`tabular font-semibold ${large ? 'text-3xl tracking-tight' : 'text-sm'} ${urgent ? 'animate-pulse text-danger' : ''}`}
+      className={cn(
+        'tabular font-semibold',
+        large ? 'text-2xl tracking-tight sm:text-3xl' : 'text-sm',
+        urgent && 'animate-pulse text-danger',
+      )}
     >
       {text}
     </span>

@@ -1,5 +1,5 @@
 import { CameraPlusIcon, StarIcon, XIcon } from '@phosphor-icons/react'
-import { useRef, useState } from 'react'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 export const MAX_PHOTOS = 5
@@ -13,13 +13,20 @@ function toDataUrl(file: File, maxSize = 1000): Promise<string> {
     const url = URL.createObjectURL(file)
     const img = new Image()
     img.onload = () => {
-      const scale = Math.min(1, maxSize / Math.max(img.width, img.height))
-      const canvas = document.createElement('canvas')
-      canvas.width = Math.round(img.width * scale)
-      canvas.height = Math.round(img.height * scale)
-      canvas.getContext('2d')!.drawImage(img, 0, 0, canvas.width, canvas.height)
-      URL.revokeObjectURL(url)
-      resolve(canvas.toDataURL('image/jpeg', 0.75))
+      try {
+        const scale = Math.min(1, maxSize / Math.max(img.naturalWidth, img.naturalHeight))
+        const canvas = document.createElement('canvas')
+        canvas.width = Math.max(1, Math.round(img.naturalWidth * scale))
+        canvas.height = Math.max(1, Math.round(img.naturalHeight * scale))
+        const context = canvas.getContext('2d')
+        if (!context) throw new Error('unavailable canvas')
+        context.drawImage(img, 0, 0, canvas.width, canvas.height)
+        resolve(canvas.toDataURL('image/jpeg', 0.75))
+      } catch (error) {
+        reject(error)
+      } finally {
+        URL.revokeObjectURL(url)
+      }
     }
     img.onerror = () => {
       URL.revokeObjectURL(url)
@@ -37,16 +44,22 @@ export function PhotoPicker({
   onChange: (photos: string[]) => void
 }) {
   const { t } = useTranslation()
-  const input = useRef<HTMLInputElement>(null)
   const [busy, setBusy] = useState(false)
+  const [failed, setFailed] = useState(false)
 
   const add = async (files: FileList | null) => {
-    if (!files?.length) return
+    if (busy || !files?.length) return
     setBusy(true)
     const room = MAX_PHOTOS - value.length
-    const picked = [...files].filter((f) => f.type.startsWith('image/')).slice(0, room)
-    const urls = await Promise.all(picked.map((f) => toDataUrl(f).catch(() => null)))
-    onChange([...value, ...urls.filter((u): u is string => !!u)])
+    const picked = [...files].slice(0, room)
+    const urls = await Promise.all(
+      picked.map((file) =>
+        file.type.startsWith('image/') ? toDataUrl(file).catch(() => null) : null,
+      ),
+    )
+    const added = urls.filter((url): url is string => url !== null)
+    if (added.length) onChange([...value, ...added])
+    setFailed(added.length !== picked.length)
     setBusy(false)
   }
 
@@ -72,42 +85,46 @@ export function PhotoPicker({
             )}
             <button
               type="button"
+              disabled={busy}
               aria-label={t('seller.removePhoto')}
               onClick={() => onChange(value.filter((_, j) => j !== i))}
-              className="absolute right-1.5 top-1.5 grid size-6 place-items-center rounded-full border-2 border-ink bg-white text-ink opacity-0 transition group-hover:opacity-100 [@media(hover:none)]:opacity-100"
+              className="absolute right-1.5 top-1.5 grid size-6 place-items-center rounded-full border-2 border-ink bg-white text-ink opacity-0 transition group-hover:opacity-100 [@media(hover:none)]:opacity-100 dark:border-border dark:bg-overlay dark:text-foreground"
             >
               <XIcon weight="bold" className="size-3" />
             </button>
           </div>
         ))}
         {value.length < MAX_PHOTOS && (
-          <button
-            type="button"
-            disabled={busy}
-            onClick={() => input.current?.click()}
+          <label
             onDragOver={(e) => e.preventDefault()}
             onDrop={(e) => {
               e.preventDefault()
               void add(e.dataTransfer.files)
             }}
-            className="grid-paper flex aspect-square flex-col items-center justify-center gap-1 rounded-xl border-2 border-dashed border-ink/40 text-xs font-bold text-muted transition hover:border-ink hover:text-foreground disabled:opacity-50"
+            className="grid-paper relative flex aspect-square flex-col items-center justify-center gap-1 rounded-xl border-2 border-dashed border-field-border text-xs font-bold text-muted transition hover:border-foreground hover:text-foreground focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-focus has-[:disabled]:opacity-50"
           >
-            <CameraPlusIcon weight="duotone" className="size-7" />
+            <input
+              type="file"
+              accept="image/*"
+              multiple
+              disabled={busy}
+              aria-label={t('seller.addPhoto')}
+              className="absolute inset-0 z-10 size-full cursor-pointer opacity-0 disabled:cursor-wait"
+              onChange={(e) => {
+                void add(e.currentTarget.files)
+                e.currentTarget.value = ''
+              }}
+            />
+            <CameraPlusIcon weight="duotone" className="size-7" aria-hidden="true" />
             {busy ? t('common.loading') : t('seller.addPhoto')}
-          </button>
+          </label>
         )}
       </div>
-      <input
-        ref={input}
-        type="file"
-        accept="image/*"
-        multiple
-        hidden
-        onChange={(e) => {
-          void add(e.target.files)
-          e.target.value = ''
-        }}
-      />
+      {failed && (
+        <p className="text-sm text-danger" role="alert">
+          {t('seller.photoError')}
+        </p>
+      )}
     </div>
   )
 }

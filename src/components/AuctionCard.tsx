@@ -34,7 +34,7 @@ export function AuctionCard({ auction }: { auction: AuctionSummary }) {
       className="group block h-full"
     >
       {/* Brand rule: prices stay upright, so the hover lifts the card instead of tilting it. */}
-      <Card className="h-full overflow-hidden p-0 transition duration-200 group-hover:-translate-x-0.5 group-hover:-translate-y-0.5 group-hover:shadow-[6px_6px_0_var(--ink-shadow)]">
+      <Card className="h-full overflow-hidden p-0 transition duration-200 group-hover:-translate-x-0.5 group-hover:-translate-y-0.5 group-hover:shadow-[var(--surface-shadow-hover)]">
         <div className="relative">
           <CardCarousel
             images={auction.images}
@@ -103,7 +103,7 @@ export function AuctionGrid({ auctions }: { auctions: AuctionSummary[] }) {
 
 export function EmptyState({ message, icon }: { message: string; icon?: React.ReactNode }) {
   return (
-    <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-border px-6 py-16 text-center text-muted">
+    <div className="flex flex-col items-center justify-center gap-3 rounded-3xl border border-dashed border-border px-6 py-16 text-center text-muted">
       {icon ?? <GavelIcon weight="duotone" className="size-10" />}
       <p className="text-sm">{message}</p>
     </div>

@@ -1,4 +1,4 @@
-import { Button, Chip, toast } from '@heroui/react'
+import { Button, Chip, cn, toast } from '@heroui/react'
 import { CrownIcon, EnvelopeSimpleIcon, LockKeyIcon, SealCheckIcon } from '@phosphor-icons/react'
 import { motion } from 'motion/react'
 import { useState } from 'react'
@@ -33,7 +33,10 @@ export function SealedPanel({
         </div>
         {sealedResult.winnerId && (
           <div
-            className={`rounded-2xl p-4 ${youWon ? 'bg-success-soft text-success-soft-foreground' : 'bg-surface-secondary'}`}
+            className={cn(
+              'rounded-2xl p-4',
+              youWon ? 'bg-success-soft text-success-soft-foreground' : 'bg-surface-secondary',
+            )}
           >
             <div className="grid grid-cols-2 gap-3 text-sm">
               <div>
@@ -72,7 +75,7 @@ export function SealedPanel({
                 </span>
                 {b.userId === user?.id ? t('common.you') : b.userName}
               </span>
-              <span className={`tabular font-semibold ${i === 1 ? 'text-brand' : ''}`}>
+              <span className={cn('tabular font-semibold', i === 1 && 'text-brand')}>
                 {formatRupiah(b.amount)}
               </span>
             </motion.li>

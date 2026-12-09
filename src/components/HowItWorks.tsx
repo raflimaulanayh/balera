@@ -1,3 +1,4 @@
+import { cn } from '@heroui/react'
 import {
   CheckCircleIcon,
   EyeSlashIcon,
@@ -19,7 +20,7 @@ const STEPS = ['01', '02', '03', '04'] as const
 function StepVisual({ step }: { step: number }) {
   const { t } = useTranslation()
   const bubble =
-    'rounded-xl border-2 border-ink px-3 py-2 text-sm font-bold shadow-[4px_4px_0_#0a0f0d]'
+    'rounded-xl border-2 border-ink px-3 py-2 text-sm font-bold shadow-[var(--surface-shadow)] dark:border-border'
 
   if (step === 0) {
     const rows = [
@@ -35,14 +36,17 @@ function StepVisual({ step }: { step: number }) {
             initial={{ opacity: 0, x: 30, rotate: 2 }}
             animate={{ opacity: 1, x: 0, rotate: i % 2 ? 1 : -1 }}
             transition={{ delay: i * 0.12, type: 'spring', stiffness: 140, damping: 16 }}
-            className={`flex items-center justify-between bg-white ${bubble}`}
+            className={cn(
+              'flex items-center justify-between bg-white dark:bg-surface-secondary',
+              bubble,
+            )}
           >
             <span className="flex items-center gap-2">
               <RowIcon weight="bold" /> {label}
             </span>
             <HeartIcon
               weight={i === 0 ? 'fill' : 'regular'}
-              className={i === 0 ? 'text-danger' : ''}
+              className={cn(i === 0 && 'text-danger')}
             />
           </motion.div>
         ))}
@@ -56,7 +60,7 @@ function StepVisual({ step }: { step: number }) {
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          className={`ml-auto w-fit bg-lime ${bubble}`}
+          className={cn('ml-auto w-fit bg-lime text-ink', bubble)}
         >
           {t('common.you')} · Rp 17.600.000
         </motion.div>
@@ -64,7 +68,7 @@ function StepVisual({ step }: { step: number }) {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.5 }}
-          className={`flex w-fit items-center gap-2 bg-ink text-paper ${bubble}`}
+          className={cn('flex w-fit items-center gap-2 bg-ink text-paper', bubble)}
         >
           <RobotIcon weight="fill" className="text-lime" /> Andi ({t('auction.auto')}) · Rp
           17.700.000
@@ -73,7 +77,7 @@ function StepVisual({ step }: { step: number }) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1 }}
-          className="caret rounded-xl border-2 border-dashed border-ink/40 bg-white px-3 py-2 text-sm text-muted"
+          className="caret rounded-xl border-2 border-dashed border-ink/40 bg-white px-3 py-2 text-sm text-muted dark:border-field-border dark:bg-surface-secondary"
         >
           {t('how.proxyTyping')}
         </motion.div>
@@ -84,7 +88,7 @@ function StepVisual({ step }: { step: number }) {
   if (step === 2) {
     return (
       <div className="flex flex-col items-center gap-4">
-        <div className="relative rounded-2xl border-2 border-ink bg-ink px-6 py-4 font-extrabold text-lime shadow-[4px_4px_0_#0a0f0d]">
+        <div className="relative rounded-2xl border-2 border-ink bg-ink px-6 py-4 font-extrabold text-lime shadow-[var(--surface-shadow)]">
           <span className="flex items-center gap-2 text-4xl tabular">
             <TimerIcon weight="bold" /> 00:00:12
           </span>
@@ -108,7 +112,7 @@ function StepVisual({ step }: { step: number }) {
         initial={{ scale: 2.2, opacity: 0, rotate: -25 }}
         animate={{ scale: 1, opacity: 1, rotate: -8 }}
         transition={{ type: 'spring', stiffness: 220, damping: 14 }}
-        className="rounded-2xl border-4 border-ink bg-lime px-8 py-3 text-5xl font-extrabold tracking-[-0.04em] text-ink shadow-[4px_4px_0_#0a0f0d]"
+        className="rounded-2xl border-4 border-ink bg-lime px-8 py-3 text-5xl font-extrabold tracking-[-0.04em] text-ink shadow-[var(--surface-shadow)]"
       >
         SOLD!
       </motion.div>
@@ -161,7 +165,7 @@ export function HowItWorks() {
               </h3>
               <p className="max-w-md text-muted">{s.body}</p>
               {/* On small screens the visual sits inline under its step. */}
-              <div className="grid-paper mt-4 rounded-2xl border-2 border-ink bg-white p-6 text-ink md:hidden">
+              <div className="grid-paper mt-4 rounded-3xl border-2 border-ink bg-white p-6 text-ink md:hidden dark:border-border dark:bg-surface dark:text-foreground">
                 <StepVisual step={i} />
               </div>
             </motion.div>
@@ -185,13 +189,16 @@ export function HowItWorks() {
                   <motion.span
                     key={n}
                     animate={{ scale: i === active ? 1.2 : 1 }}
-                    className={`relative grid size-9 place-items-center rounded-full border-2 text-xs font-extrabold transition-colors ${
-                      i === active
-                        ? 'border-ink bg-lime text-ink shadow-[2px_2px_0_#0a0f0d]'
-                        : i < active
-                          ? 'border-ink bg-ink text-paper dark:border-lime dark:bg-lime dark:text-ink'
-                          : 'border-border bg-surface text-muted'
-                    }`}
+                    className={cn(
+                      'relative grid size-9 place-items-center rounded-full border-2 text-xs font-extrabold transition-colors',
+                      {
+                        'border-ink bg-lime text-ink shadow-[2px_2px_0_var(--ink-shadow)]':
+                          i === active,
+                        'border-ink bg-ink text-paper dark:border-lime dark:bg-lime dark:text-ink':
+                          i < active,
+                        'border-border bg-surface text-muted': i > active,
+                      },
+                    )}
                   >
                     {n}
                   </motion.span>
@@ -202,7 +209,7 @@ export function HowItWorks() {
               </span>
             </div>
 
-            <div className="grid-paper relative min-h-[22rem] overflow-hidden rounded-3xl border-2 border-ink bg-[#fbfcf7] p-8 text-ink shadow-[4px_4px_0_var(--ink-shadow)]">
+            <div className="grid-paper relative min-h-[22rem] overflow-hidden rounded-3xl border-2 border-ink bg-[#fbfcf7] p-8 text-ink shadow-[var(--surface-shadow)] dark:border-border dark:bg-surface dark:text-foreground">
               <div className="mb-8 flex items-center justify-between">
                 <p className="flex items-baseline gap-2">
                   <span className="text-4xl font-extrabold tracking-[-0.04em]">

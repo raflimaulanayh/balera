@@ -3,6 +3,11 @@
     "appName": "Balera",
     "tagline": "Find your favorite. Three ways to win.",
     "search": "Search auctions…",
+    "navigation": "Main navigation",
+    "home": "Home",
+    "bidsNav": "My Bids",
+    "account": "Account",
+    "sellerDashboard": "Seller dashboard",
     "auctions": "Auctions",
     "myBids": "My Bids",
     "watchlist": "Watchlist",
@@ -21,9 +26,10 @@
     "loading": "Loading…",
     "by": "by {{name}}",
     "you": "You",
-    "demoBanner": "Prototype mode — dummy data & bot bidders active",
     "prevPhoto": "Previous photo",
     "nextPhoto": "Next photo",
+    "openPhoto": "Enlarge photo {{number}}",
+    "closePhotos": "Close photo viewer",
     "descriptor": "Real-time online auctions",
     "origin": "Balera, from Balai Lelang Nusantara."
   },
@@ -74,7 +80,8 @@
     "art": "Art",
     "vehicles": "Vehicles",
     "collectibles": "Collectibles",
-    "fashion": "Fashion"
+    "fashion": "Fashion",
+    "other": "Other"
   },
   "list": {
     "title": "All auctions",
@@ -207,6 +214,7 @@
     "photosHint": "the first photo is the cover",
     "cover": "Cover",
     "addPhoto": "Add photo",
+    "photoError": "Some photos could not be opened. Try a JPG or PNG file.",
     "removePhoto": "Remove photo"
   },
   "auth": {

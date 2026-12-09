@@ -40,7 +40,7 @@ function PaymentPage() {
         <p className="script -rotate-1 text-2xl">{t('win.stamp')}</p>
         <h1 className="text-4xl font-extrabold tracking-[-0.035em]">{t('payment.title')}</h1>
       </div>
-      <Card className="p-6">
+      <Card className="p-4 sm:p-6">
         <Card.Content className="gap-6">
           <div className="flex items-center gap-4">
             <AuctionThumb
@@ -57,27 +57,37 @@ function PaymentPage() {
               </p>
             </div>
           </div>
-          <dl className="divide-y divide-border rounded-2xl border-2 border-ink">
+          <dl className="divide-y divide-border overflow-hidden rounded-2xl border-2 border-ink">
             {rows.map(([label, value]) => (
-              <div key={label} className="flex justify-between px-4 py-3 text-sm">
+              <div
+                key={label}
+                className="grid grid-cols-[minmax(0,1fr)_minmax(0,auto)] items-start gap-3 px-3 py-3 text-sm sm:px-4"
+              >
                 <dt className="text-muted">{label}</dt>
-                <dd className="tabular font-bold">{value}</dd>
+                <dd className="tabular break-words text-right font-bold">{value}</dd>
               </div>
             ))}
-            <div className="flex justify-between bg-lime px-4 py-3 text-ink">
-              <dt className="font-extrabold">{t('payment.total')}</dt>
-              <dd className="tabular text-xl font-extrabold">{formatRupiah(price)}</dd>
+            <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,auto)] items-center gap-3 bg-accent px-3 py-3 text-accent-foreground sm:px-4">
+              <dt className="text-sm font-extrabold sm:text-base">{t('payment.total')}</dt>
+              <dd className="tabular break-words text-right text-lg font-extrabold sm:text-xl">
+                {formatRupiah(price)}
+              </dd>
             </div>
           </dl>
           <p className="flex items-start gap-2 rounded-xl bg-surface-secondary p-3 text-sm text-muted">
             <InfoIcon weight="bold" className="mt-0.5 shrink-0" />
             {t('payment.prototypeNote')}
           </p>
-          <div className="flex flex-wrap gap-3">
-            <LinkButton to="/auctions/$auctionId" params={{ auctionId }} variant="secondary">
+          <div className="grid gap-3 sm:flex sm:flex-wrap">
+            <LinkButton
+              to="/auctions/$auctionId"
+              params={{ auctionId }}
+              variant="outline"
+              className="max-sm:w-full"
+            >
               <ArrowLeftIcon weight="bold" /> {t('payment.backToAuction')}
             </LinkButton>
-            <LinkButton to="/me/bids">
+            <LinkButton to="/me/bids" className="max-sm:w-full">
               <ReceiptIcon weight="bold" /> {t('common.myBids')}
             </LinkButton>
           </div>

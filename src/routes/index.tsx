@@ -1,4 +1,4 @@
-import { Skeleton } from '@heroui/react'
+import { Skeleton, cn } from '@heroui/react'
 import { ArrowRightIcon } from '@phosphor-icons/react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { motion } from 'motion/react'
@@ -10,6 +10,7 @@ import { Display, Marker, ScriptNote } from '../components/brand'
 import { HeroSlider } from '../components/HeroSlider'
 import { HowItWorks } from '../components/HowItWorks'
 import { auctionStatus } from '../lib/auction-rules'
+import { useNow } from '../lib/time'
 import { useAuctions } from '../services/queries'
 import type { AuctionType } from '../types'
 
@@ -61,7 +62,7 @@ function AuctionRow({
       {isPending ? (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {[0, 1, 2, 3].map((i) => (
-            <Skeleton key={i} className="h-80 rounded-2xl" />
+            <Skeleton key={i} className="h-80 rounded-3xl" />
           ))}
         </div>
       ) : (
@@ -74,7 +75,7 @@ function AuctionRow({
 function Stats() {
   const { t } = useTranslation()
   const { data = [] } = useAuctions({})
-  const now = Date.now()
+  const now = useNow()
   const stats = [
     {
       value: data.filter((a) => auctionStatus(a, now) === 'live').length,
@@ -128,16 +129,21 @@ function Formats() {
               <Link
                 to="/auctions"
                 search={{ type }}
-                className={`grid-paper block h-full space-y-4 rounded-2xl border-2 border-ink p-6 text-ink shadow-[4px_4px_0_#0a0f0d] ${i === 1 ? 'bg-lime [--grid-line:rgb(10_15_13/0.08)]' : 'bg-white'}`}
+                className={cn(
+                  'grid-paper block h-full space-y-4 rounded-3xl border-2 border-ink p-6 text-ink shadow-[var(--surface-shadow)] dark:border-border dark:text-foreground',
+                  i === 1
+                    ? 'bg-lime [--grid-line:rgb(10_15_13/0.08)] dark:bg-accent-soft dark:[--grid-line:inherit]'
+                    : 'bg-white dark:bg-surface',
+                )}
               >
                 <div className="flex items-center justify-between">
-                  <span className="rounded-full border-2 border-ink bg-lime px-2.5 py-0.5 text-[11px] font-extrabold">
+                  <span className="rounded-full border-2 border-ink bg-lime px-2.5 py-0.5 text-[11px] font-extrabold text-ink">
                     {t('hero.step')} 0{i + 1}
                   </span>
                   <TypeIcon weight="bold" className="size-6" />
                 </div>
                 <p className="text-2xl font-extrabold tracking-[-0.03em]">{t(`type.${type}`)}</p>
-                <p className="text-sm text-ink/70">{t(`type.${type}Desc`)}</p>
+                <p className="text-sm text-ink/70 dark:text-muted">{t(`type.${type}Desc`)}</p>
                 <span className="inline-flex items-center gap-1 text-sm font-extrabold">
                   {t('common.seeAll')} <ArrowRightIcon weight="bold" />
                 </span>

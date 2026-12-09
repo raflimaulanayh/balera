@@ -1,3 +1,4 @@
+import { cn } from '@heroui/react'
 import { CheckCircleIcon, GavelIcon, ReceiptIcon } from '@phosphor-icons/react'
 import { motion, useReducedMotion } from 'motion/react'
 import { useEffect } from 'react'
@@ -38,14 +39,22 @@ export function WinStamp({ size = 'lg' }: { size?: keyof typeof STAMP_SIZE }) {
         damping: 14,
         delay: size === 'lg' ? 0.55 : 0.2,
       }}
-      className={`pointer-events-none absolute z-10 rounded-xl border-ink bg-lime text-ink shadow-[4px_4px_0_#0a0f0d] ${s.box}`}
+      className={cn(
+        'pointer-events-none absolute z-10 rounded-xl border-ink bg-lime text-ink shadow-[var(--surface-shadow)]',
+        s.box,
+      )}
     >
       <p
-        className={`font-display font-extrabold uppercase leading-none tracking-[-0.04em] ${s.sold}`}
+        className={cn(
+          'font-display font-extrabold uppercase leading-none tracking-[-0.04em]',
+          s.sold,
+        )}
       >
         Sold
       </p>
-      <p className={`script text-center leading-none text-ink ${s.note}`}>{t('win.stamp')}</p>
+      <p className={cn('text-center font-script font-semibold leading-none text-ink', s.note)}>
+        {t('win.stamp')}
+      </p>
     </motion.div>
   )
 }
@@ -71,7 +80,7 @@ export function WinMoment({ detail }: { detail: AuctionDetail }) {
         initial={reduced ? false : { y: -90, rotate: -55, opacity: 0 }}
         animate={{ y: 0, rotate: -12, opacity: 1 }}
         transition={{ type: 'spring', stiffness: 320, damping: 11, mass: 0.9 }}
-        className="absolute -top-7 right-4 z-10 grid size-14 place-items-center rounded-2xl border-2 border-ink bg-[#f2c14e] text-ink shadow-[4px_4px_0_#0a0f0d]"
+        className="absolute -top-7 right-4 z-10 grid size-14 place-items-center rounded-2xl border-2 border-ink bg-[#f2c14e] text-ink shadow-[var(--surface-shadow)]"
       >
         <GavelIcon weight="fill" className="size-8" />
       </motion.div>
@@ -79,7 +88,7 @@ export function WinMoment({ detail }: { detail: AuctionDetail }) {
         initial={reduced ? false : { scale: 0.92, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={{ type: 'spring', stiffness: 200, damping: 16, delay: 0.3 }}
-        className="space-y-3 rounded-2xl border-2 border-ink bg-lime p-5 text-ink shadow-[4px_4px_0_#0a0f0d]"
+        className="space-y-3 rounded-2xl border-2 border-ink bg-lime p-5 text-ink shadow-[var(--surface-shadow)]"
       >
         <p className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider">
           <CheckCircleIcon weight="fill" /> {t('win.confirmed')}

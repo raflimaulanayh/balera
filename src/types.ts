@@ -1,6 +1,15 @@
 export type AuctionType = 'english' | 'dutch' | 'sealed'
 export type AuctionStatus = 'upcoming' | 'live' | 'ended'
-export type Category = 'electronics' | 'watches' | 'art' | 'vehicles' | 'collectibles' | 'fashion'
+export const CATEGORIES = [
+  'electronics',
+  'watches',
+  'art',
+  'vehicles',
+  'collectibles',
+  'fashion',
+  'other',
+] as const
+export type Category = (typeof CATEGORIES)[number]
 export type Role = 'buyer' | 'seller'
 
 export interface User {

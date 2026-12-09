@@ -1,4 +1,4 @@
-import { Chip, Skeleton } from '@heroui/react'
+import { Chip, Skeleton, cn } from '@heroui/react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -47,9 +47,10 @@ function MyBidsPage() {
           <button
             key={id}
             onClick={() => setTab(id)}
-            className={`rounded-full px-4 py-1.5 text-sm font-medium transition ${
-              tab === id ? 'bg-accent text-accent-foreground' : 'text-muted hover:text-foreground'
-            }`}
+            className={cn(
+              'rounded-full px-4 py-1.5 text-sm font-medium transition',
+              tab === id ? 'bg-accent text-accent-foreground' : 'text-muted hover:text-foreground',
+            )}
           >
             {label} ({(data ?? []).filter((r) => TAB_STATES[id].includes(r.state)).length})
           </button>

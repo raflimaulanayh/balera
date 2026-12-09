@@ -17,7 +17,7 @@ export function ActivityFeed() {
   useNow()
 
   return (
-    <section className="grid gap-8 md:grid-cols-[1fr_1.4fr] md:items-start">
+    <section className="grid grid-cols-1 gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] md:items-start">
       <div className="space-y-3 md:sticky md:top-28">
         <ScriptNote>{t('activity.note')}</ScriptNote>
         <h2 className="text-3xl font-extrabold leading-[1.05] tracking-[-0.035em] sm:text-4xl">
@@ -32,8 +32,8 @@ export function ActivityFeed() {
         </p>
       </div>
 
-      {/* No exit animation on purpose: a lingering 7th row grew the page and made it jump. */}
-      <ul className="space-y-3">
+      {/* Keep the feed height stable and prevent moving rows from anchoring the page scroll. */}
+      <ul className="space-y-3 [overflow-anchor:none]">
         {data.map(({ bid, auction }) => (
           <motion.li
             key={bid.id}
@@ -45,7 +45,7 @@ export function ActivityFeed() {
             <Link
               to="/auctions/$auctionId"
               params={{ auctionId: auction.id }}
-              className="flex items-center gap-4 rounded-2xl border-2 border-ink bg-surface p-3 shadow-[4px_4px_0_var(--ink-shadow)] transition hover:-translate-y-0.5"
+              className="flex items-center gap-4 rounded-2xl border-2 border-ink bg-surface p-3 shadow-[var(--surface-shadow)] transition hover:-translate-y-0.5"
             >
               <AuctionThumb
                 images={auction.images}

@@ -1,18 +1,17 @@
-import { Skeleton } from '@heroui/react'
+import { Skeleton, cn } from '@heroui/react'
 import { FunnelSimpleIcon, MagnifyingGlassIcon } from '@phosphor-icons/react'
 import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
 import { z } from 'zod'
 import { AuctionGrid, EmptyState } from '../../components/AuctionCard'
 import { useAuctions } from '../../services/queries'
+import { CATEGORIES } from '../../types'
 
 const searchSchema = z.object({
   q: z.string().optional(),
   type: z.enum(['english', 'dutch', 'sealed']).optional(),
   status: z.enum(['upcoming', 'live', 'ended']).optional(),
-  category: z
-    .enum(['electronics', 'watches', 'art', 'vehicles', 'collectibles', 'fashion'])
-    .optional(),
+  category: z.enum(CATEGORIES).optional(),
   sort: z.enum(['ending', 'newest', 'price-asc', 'price-desc']).optional(),
 })
 
@@ -34,12 +33,15 @@ function Pill({
 }) {
   return (
     <button
+      type="button"
+      aria-pressed={active}
       onClick={onClick}
-      className={`whitespace-nowrap rounded-full border px-3.5 py-1.5 text-sm font-medium transition ${
+      className={cn(
+        'whitespace-nowrap rounded-full border px-3.5 py-1.5 text-sm font-medium transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus',
         active
-          ? 'border-ink bg-accent text-accent-foreground shadow-[2px_2px_0_#0a0f0d]'
-          : 'border-border bg-surface text-muted hover:border-foreground hover:text-foreground'
-      }`}
+          ? 'border-ink bg-accent text-accent-foreground shadow-[2px_2px_0_var(--ink-shadow)]'
+          : 'border-field-border bg-surface text-muted hover:border-foreground hover:bg-surface-secondary hover:text-foreground',
+      )}
     >
       {children}
     </button>
@@ -56,14 +58,6 @@ function AuctionsPage() {
 
   const types = ['english', 'dutch', 'sealed'] as const
   const statuses = ['live', 'upcoming', 'ended'] as const
-  const categories = [
-    'electronics',
-    'watches',
-    'art',
-    'vehicles',
-    'collectibles',
-    'fashion',
-  ] as const
   const sorts = [
     ['ending', t('list.sortEnding')],
     ['newest', t('list.sortNewest')],
@@ -84,12 +78,12 @@ function AuctionsPage() {
             defaultValue={search.q}
             onChange={(e) => set({ q: e.target.value || undefined })}
             placeholder={t('common.search')}
-            className="h-10 w-full rounded-xl border border-border bg-surface pl-9 pr-3 text-sm outline-none focus:border-foreground"
+            className="h-10 w-full rounded-xl border border-field-border bg-surface pl-9 pr-3 text-sm outline-none focus:border-focus dark:bg-field"
           />
         </div>
       </div>
 
-      <div className="space-y-3 rounded-2xl border border-border bg-surface p-4">
+      <div className="space-y-3 rounded-3xl border border-border bg-surface p-4">
         <div className="flex items-center gap-2 overflow-x-auto pb-1">
           <FunnelSimpleIcon className="shrink-0 text-muted" />
           <Pill active={!search.type} onClick={() => set({ type: undefined })}>
@@ -115,7 +109,7 @@ function AuctionsPage() {
             <Pill active={!search.category} onClick={() => set({ category: undefined })}>
               {t('category.all')}
             </Pill>
-            {categories.map((category) => (
+            {CATEGORIES.map((category) => (
               <Pill
                 key={category}
                 active={search.category === category}
@@ -128,7 +122,7 @@ function AuctionsPage() {
           <select
             value={search.sort ?? 'ending'}
             onChange={(e) => set({ sort: e.target.value as Search['sort'] })}
-            className="h-9 rounded-xl border border-border bg-surface px-3 text-sm outline-none focus:border-foreground"
+            className="h-9 rounded-xl border border-field-border bg-surface px-3 text-sm outline-none focus:border-focus dark:bg-field"
           >
             {sorts.map(([value, label]) => (
               <option key={value} value={value}>
@@ -142,7 +136,7 @@ function AuctionsPage() {
       {isPending ? (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {Array.from({ length: 8 }, (_, i) => (
-            <Skeleton key={i} className="h-80 rounded-2xl" />
+            <Skeleton key={i} className="h-80 rounded-3xl" />
           ))}
         </div>
       ) : data?.length ? (

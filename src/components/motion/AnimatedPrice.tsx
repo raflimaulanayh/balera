@@ -1,3 +1,4 @@
+import { cn } from '@heroui/react'
 import { useSpring } from 'motion/react'
 import { useEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -33,5 +34,5 @@ export function AnimatedPrice({
     return spring.on('change', render)
   }, [spring, i18n.language])
 
-  return <span ref={ref} className={`tabular ${className ?? ''}`} />
+  return <span ref={ref} className={cn('tabular', className)} />
 }

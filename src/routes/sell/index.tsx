@@ -6,6 +6,7 @@ import { AuctionGrid, EmptyState } from '../../components/AuctionCard'
 import { auctionStatus } from '../../lib/auction-rules'
 import { requireAuth } from '../../lib/guard'
 import { formatRupiah } from '../../lib/money'
+import { useNow } from '../../lib/time'
 import { useSession } from '../../services/authService'
 import { useSellerAuctions } from '../../services/queries'
 import { LinkButton } from '../../components/LinkButton'
@@ -19,10 +20,10 @@ function SellerDashboard() {
   const { t } = useTranslation()
   const user = useSession((s) => s.user)
   const { data, isPending } = useSellerAuctions()
+  const now = useNow()
 
   if (user?.role !== 'seller') return <EmptyState message={t('seller.onlySeller')} />
 
-  const now = Date.now()
   const list = data ?? []
   const stats = [
     {
@@ -76,7 +77,7 @@ function SellerDashboard() {
       <section className="space-y-4">
         <h2 className="text-xl font-bold">{t('seller.myAuctions')}</h2>
         {isPending ? (
-          <Skeleton className="h-80 rounded-2xl" />
+          <Skeleton className="h-80 rounded-3xl" />
         ) : list.length ? (
           <AuctionGrid auctions={list} />
         ) : (

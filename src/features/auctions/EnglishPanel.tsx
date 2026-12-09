@@ -1,4 +1,4 @@
-import { Button, Chip, toast } from '@heroui/react'
+import { Button, Chip, cn, toast } from '@heroui/react'
 import {
   CheckCircleIcon,
   LightningIcon,
@@ -93,11 +93,12 @@ export function EnglishPanel({
                 <button
                   key={q}
                   onClick={() => setAmount(q)}
-                  className={`tabular rounded-full border px-3 py-1.5 text-sm font-semibold transition ${
+                  className={cn(
+                    'tabular rounded-full border px-3 py-1.5 text-sm font-semibold transition',
                     amount === q
                       ? 'border-foreground bg-accent-soft text-brand'
-                      : 'border-border hover:border-foreground'
-                  }`}
+                      : 'border-border hover:border-foreground',
+                  )}
                 >
                   {formatRupiah(q, true)}
                 </button>

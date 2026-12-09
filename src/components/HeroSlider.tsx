@@ -1,3 +1,4 @@
+import { cn } from '@heroui/react'
 import {
   ArrowRightIcon,
   CaretLeftIcon,
@@ -18,9 +19,9 @@ import {
   type MotionValue,
   type Variants,
 } from 'motion/react'
-import { createContext, lazy, Suspense, useContext, useEffect, useRef, useState } from 'react'
+import { createContext, lazy, Suspense, useContext, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { dutchNextDropIn, dutchPrice } from '../lib/auction-rules'
+import { auctionStatus, dutchNextDropIn, dutchPrice } from '../lib/auction-rules'
 import { formatRupiah } from '../lib/money'
 import { useNow } from '../lib/time'
 import type { AuctionSummary } from '../services/auctionService'
@@ -30,6 +31,8 @@ import { AuctionThumb } from './media'
 import { Marker } from './brand'
 import { AnimatedPrice } from './motion/AnimatedPrice'
 import { LinkButton } from './LinkButton'
+
+const heroMarkerClass = 'mt-[0.18em] block w-fit max-w-full leading-[1.06]'
 
 const GavelScene = lazy(() => import('./three/GavelScene'))
 
@@ -61,7 +64,10 @@ const item: Variants = {
 function Eyebrow({ children, tone }: { children: React.ReactNode; tone: Tone }) {
   return (
     <span
-      className={`inline-flex items-center gap-2 text-xs font-bold ${tone === 'dark' ? 'text-lime' : 'text-brand'}`}
+      className={cn(
+        'inline-flex items-center gap-2 text-xs font-bold',
+        tone === 'dark' ? 'text-lime' : 'text-brand',
+      )}
     >
       {children}
       <span className="h-0.5 w-8 rounded-full bg-current" />
@@ -87,7 +93,11 @@ function SlideFrame({
   const ay = useTransform(ctx.py, (v) => v * -12)
   return (
     <div
-      className={`relative h-full overflow-hidden px-6 pb-16 pt-12 sm:px-12 ${surface} ${tone === 'dark' ? 'text-paper' : 'text-ink'}`}
+      className={cn(
+        'relative h-full overflow-hidden px-6 pb-16 pt-12 sm:px-12',
+        surface,
+        tone === 'dark' ? 'text-paper' : 'text-ink dark:text-foreground',
+      )}
     >
       <div className="hero-grain pointer-events-none absolute inset-0 opacity-[0.06] mix-blend-overlay" />
       <div className="relative grid h-full items-center gap-10 md:grid-cols-[1.25fr_1fr]">
@@ -133,7 +143,10 @@ function TiltedCard({
       animate={ctx.active ? { opacity: 1, y: 0, rotate } : hidden}
       transition={{ type: 'spring', stiffness: 110, damping: 14, delay: 0.25 + delay }}
       whileHover={{ rotate: 0, scale: 1.03 }}
-      className={`rounded-2xl border-2 border-ink bg-white text-ink shadow-[4px_4px_0_#0a0f0d] ${className}`}
+      className={cn(
+        'rounded-2xl border-2 border-ink bg-white text-ink shadow-[var(--surface-shadow)] dark:border-border dark:bg-surface-secondary dark:text-foreground',
+        className,
+      )}
     >
       {children}
     </motion.div>
@@ -180,7 +193,8 @@ function BrandSlide({ liveCount }: { liveCount: number }) {
     >
       <Eyebrow tone="dark">{t('common.descriptor')}</Eyebrow>
       <h1 className="text-5xl font-extrabold leading-[0.98] tracking-[-0.045em] sm:text-6xl">
-        {t('home.heroTitleLead')} <Marker>{t('home.heroTitleMark')}</Marker>
+        {t('home.heroTitleLead')}{' '}
+        <Marker className={heroMarkerClass}>{t('home.heroTitleMark')}</Marker>
       </h1>
       <p className="max-w-xl text-base text-paper/70 sm:text-lg">{t('home.heroSubtitle')}</p>
       <div className="flex flex-wrap items-center gap-5">
@@ -205,7 +219,7 @@ function EndingSlide({ auction }: { auction: AuctionSummary }) {
   return (
     <SlideFrame
       tone="light"
-      surface="bg-paper grid-paper"
+      surface="bg-paper grid-paper dark:bg-surface"
       aside={
         <div className="relative mx-auto max-w-sm">
           <TiltedCard rotate={0} className="overflow-hidden">
@@ -224,13 +238,11 @@ function EndingSlide({ auction }: { auction: AuctionSummary }) {
             </div>
           </TiltedCard>
           <div className="absolute -bottom-14 -left-6">
-            <TiltedCard
-              rotate={-3}
-              delay={0.25}
-              className="flex items-center gap-2 bg-lime px-4 py-3"
-            >
+            <TiltedCard rotate={-3} delay={0.25} className="flex items-center gap-2 px-4 py-3">
               <RobotIcon weight="duotone" className="size-5" />
-              <span className="script text-xl text-ink">{t('hero.autoBidSticky')}</span>
+              <span className="font-script text-xl font-semibold text-ink dark:text-brand">
+                {t('hero.autoBidSticky')}
+              </span>
             </TiltedCard>
           </div>
         </div>
@@ -241,13 +253,13 @@ function EndingSlide({ auction }: { auction: AuctionSummary }) {
         {auction.title}
       </h2>
       <div className="flex flex-wrap items-end gap-5">
-        <div className="rounded-2xl border-2 border-ink bg-white px-4 py-3 shadow-[4px_4px_0_#0a0f0d]">
+        <div className="rounded-2xl border-2 border-ink bg-white px-4 py-3 shadow-[var(--surface-shadow)] dark:border-border dark:bg-surface-secondary">
           <p className="text-xs font-bold text-muted">{t('auction.currentBid')}</p>
           <p className="text-3xl font-extrabold">
             <AnimatedPrice value={auction.currentPrice} from={auction.startingPrice} />
           </p>
         </div>
-        <div className="rounded-2xl border-2 border-ink bg-ink px-4 py-3 text-lime shadow-[4px_4px_0_#0a0f0d]">
+        <div className="rounded-2xl border-2 border-ink bg-ink px-4 py-3 text-lime shadow-[var(--surface-shadow)] dark:border-border dark:bg-background">
           <p className="flex items-center gap-1 text-xs font-bold text-paper/70">
             <TimerIcon weight="bold" /> {t('auction.endsIn')}
           </p>
@@ -272,7 +284,7 @@ function DutchSlide({ auction }: { auction: AuctionSummary }) {
   return (
     <SlideFrame
       tone="light"
-      surface="bg-lime [--grid-line:rgb(10_15_13/0.08)] grid-paper"
+      surface="bg-lime [--grid-line:rgb(10_15_13/0.08)] grid-paper dark:bg-surface dark:[--grid-line:inherit]"
       aside={
         <TiltedCard rotate={0} className="mx-auto max-w-sm space-y-4 p-6">
           <div className="flex items-center justify-between">
@@ -282,9 +294,9 @@ function DutchSlide({ auction }: { auction: AuctionSummary }) {
           <p className="text-4xl font-extrabold">
             <AnimatedPrice value={price} from={auction.startingPrice} />
           </p>
-          <div className="h-3 overflow-hidden rounded-full border-2 border-ink bg-paper">
+          <div className="h-3 overflow-hidden rounded-full border-2 border-ink bg-paper dark:border-border dark:bg-background">
             <motion.div
-              className="h-full bg-ink"
+              className="h-full bg-ink dark:bg-accent"
               animate={{ width: `${dropped}%` }}
               transition={{ type: 'spring', stiffness: 60, damping: 15 }}
             />
@@ -298,16 +310,18 @@ function DutchSlide({ auction }: { auction: AuctionSummary }) {
         </TiltedCard>
       }
     >
-      <p className="script -rotate-1 text-[1.7rem] text-ink/80">{t('hero.dutchNote')}</p>
+      <p className="-rotate-1 font-script text-[1.7rem] font-semibold text-ink/80 dark:text-brand">
+        {t('hero.dutchNote')}
+      </p>
       <h2 className="line-clamp-2 text-4xl font-extrabold leading-[1.02] tracking-[-0.04em] sm:text-5xl">
         {auction.title}
       </h2>
-      <p className="inline-flex items-center gap-2 rounded-full border-2 border-ink bg-white px-4 py-2 text-sm font-extrabold shadow-[4px_4px_0_#0a0f0d]">
+      <p className="inline-flex items-center gap-2 rounded-full border-2 border-ink bg-white px-4 py-2 text-sm font-extrabold shadow-[var(--surface-shadow)] dark:border-border dark:bg-surface-secondary">
         <TrendDownIcon weight="bold" />
         {t('dutch.nextDrop', { amount: formatRupiah(auction.decrement ?? 0, true) })}
         <span className="tabular">{dropIn}s</span>
       </p>
-      <p className="max-w-lg text-ink/70">{t('hero.dutchHint')}</p>
+      <p className="max-w-lg text-ink/70 dark:text-muted">{t('hero.dutchHint')}</p>
       <LinkButton
         to="/auctions/$auctionId"
         params={{ auctionId: auction.id }}
@@ -330,12 +344,8 @@ function SealedSlide({ auction }: { auction?: AuctionSummary }) {
       aside={
         <div className="relative mx-auto flex max-w-sm flex-col gap-5">
           {steps.map((text, i) => (
-            <div key={text} className={i === 1 ? 'ml-10' : ''}>
-              <TiltedCard
-                rotate={i % 2 ? 3 : -3}
-                delay={i * 0.15}
-                className={`space-y-2 p-4 ${i === 1 ? 'bg-lime' : ''}`}
-              >
+            <div key={text} className={cn(i === 1 && 'ml-10')}>
+              <TiltedCard rotate={i % 2 ? 3 : -3} delay={i * 0.15} className="space-y-2 p-4">
                 <StepPill>
                   {t('hero.step')} {i + 1}
                 </StepPill>
@@ -350,7 +360,8 @@ function SealedSlide({ auction }: { auction?: AuctionSummary }) {
         <EyeSlashIcon weight="bold" /> {t('type.sealed')}
       </Eyebrow>
       <h2 className="text-4xl font-extrabold leading-[1.02] tracking-[-0.04em] sm:text-5xl">
-        {t('hero.sealedTitleLead')} <Marker>{t('hero.sealedTitleMark')}</Marker>
+        {t('hero.sealedTitleLead')}{' '}
+        <Marker className={heroMarkerClass}>{t('hero.sealedTitleMark')}</Marker>
       </h2>
       <p className="max-w-xl text-paper/70 sm:text-lg">{t('sealed.vickreyInfo')}</p>
       <LinkButton
@@ -370,7 +381,11 @@ function SealedSlide({ auction }: { auction?: AuctionSummary }) {
 
 export function HeroSlider() {
   const { t } = useTranslation()
-  const { data: live = [] } = useAuctions({ status: 'live' })
+  const { data: auctions = [] } = useAuctions({})
+  const now = useNow()
+  const live = auctions
+    .filter((auction) => auctionStatus(auction, now) === 'live')
+    .sort((a, b) => a.endsAt - b.endsAt)
   const english = live.find((a) => a.type === 'english')
   const dutch = live.find((a) => a.type === 'dutch')
   const sealed = live.find((a) => a.type === 'sealed')
@@ -383,33 +398,28 @@ export function HeroSlider() {
   ].filter((s): s is { id: string; tone: Tone; node: React.JSX.Element } => !!s)
 
   const [index, setIndex] = useState(0)
-  const [paused, setPaused] = useState(false)
+  const [hovered, setHovered] = useState(false)
+  const [keyboardFocused, setKeyboardFocused] = useState(false)
+  const paused = hovered || keyboardFocused
   const current = index % slides.length
   const tone = slides[current]?.tone ?? 'dark'
   const go = (i: number) => setIndex((i + slides.length) % slides.length)
-
-  const reducedMotion = useReducedMotion()
-  useEffect(() => {
-    if (paused || reducedMotion) return
-    const id = setTimeout(() => setIndex((i) => (i + 1) % slides.length), AUTOPLAY_MS)
-    return () => clearTimeout(id)
-  }, [index, paused, slides.length, reducedMotion])
 
   const touchX = useRef<number | null>(null)
   const px = useSpring(useMotionValue(0), { stiffness: 60, damping: 20 })
   const py = useSpring(useMotionValue(0), { stiffness: 60, damping: 20 })
 
   const arrow =
-    'absolute top-1/2 z-10 hidden size-11 -translate-y-1/2 place-items-center rounded-full border-2 border-ink bg-white text-ink opacity-0 shadow-[4px_4px_0_#0a0f0d] transition group-hover:opacity-100 sm:grid'
+    'absolute top-1/2 z-10 hidden size-11 -translate-y-1/2 place-items-center rounded-full border-2 border-ink bg-white text-ink opacity-0 shadow-[var(--surface-shadow)] transition group-hover:opacity-100 sm:grid dark:border-border dark:bg-overlay dark:text-foreground'
 
   return (
     <section
       aria-roledescription="carousel"
       aria-label={t('hero.label')}
-      className="group relative overflow-hidden rounded-[2rem] border-2 border-ink shadow-[4px_4px_0_#0a0f0d] dark:shadow-[4px_4px_0_#000]"
-      onMouseEnter={() => setPaused(true)}
+      className="group relative overflow-hidden rounded-3xl border-2 border-ink shadow-[var(--surface-shadow)]"
+      onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => {
-        setPaused(false)
+        setHovered(false)
         px.set(0)
         py.set(0)
       }}
@@ -418,8 +428,10 @@ export function HeroSlider() {
         px.set((e.clientX - r.left) / r.width - 0.5)
         py.set((e.clientY - r.top) / r.height - 0.5)
       }}
-      onFocusCapture={() => setPaused(true)}
-      onBlurCapture={() => setPaused(false)}
+      onFocusCapture={(e) => setKeyboardFocused(e.target.matches(':focus-visible'))}
+      onBlurCapture={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) setKeyboardFocused(false)
+      }}
       onKeyDown={(e) => {
         if (e.key === 'ArrowLeft') go(current - 1)
         if (e.key === 'ArrowRight') go(current + 1)
@@ -456,14 +468,14 @@ export function HeroSlider() {
       <button
         aria-label={t('hero.prev')}
         onClick={() => go(current - 1)}
-        className={`${arrow} left-4`}
+        className={cn(arrow, 'left-4')}
       >
         <CaretLeftIcon weight="bold" />
       </button>
       <button
         aria-label={t('hero.next')}
         onClick={() => go(current + 1)}
-        className={`${arrow} right-4`}
+        className={cn(arrow, 'right-4')}
       >
         <CaretRightIcon weight="bold" />
       </button>
@@ -475,18 +487,25 @@ export function HeroSlider() {
             aria-label={`${i + 1} / ${slides.length}`}
             aria-current={i === current}
             onClick={() => go(i)}
-            className={`relative h-2 overflow-hidden rounded-full transition-all ${
-              tone === 'dark' ? 'bg-paper/25' : 'bg-ink/20'
-            } ${i === current ? 'w-12' : 'w-4'}`}
+            className={cn(
+              'relative h-2 overflow-hidden rounded-full transition-all',
+              tone === 'dark' ? 'bg-paper/25' : 'bg-ink/20 dark:bg-paper/25',
+              i === current ? 'w-12' : 'w-4',
+            )}
           >
             {i === current && (
               <span
-                key={`${index}-${paused}`}
-                className={`hero-progress absolute inset-y-0 left-0 rounded-full ${tone === 'dark' ? 'bg-lime' : 'bg-ink'}`}
+                key={index}
+                aria-hidden="true"
+                className={cn(
+                  'hero-progress absolute inset-y-0 left-0 rounded-full',
+                  tone === 'dark' ? 'bg-lime' : 'bg-ink dark:bg-lime',
+                )}
                 style={{
                   animationDuration: `${AUTOPLAY_MS}ms`,
                   animationPlayState: paused ? 'paused' : 'running',
                 }}
+                onAnimationEnd={() => go(current + 1)}
               />
             )}
           </button>

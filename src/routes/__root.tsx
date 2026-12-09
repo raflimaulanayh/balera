@@ -2,7 +2,6 @@ import { Toast } from '@heroui/react'
 import { createRootRoute, Outlet, useRouterState } from '@tanstack/react-router'
 import { MotionConfig, motion } from 'motion/react'
 import { AppShell } from '../components/AppShell'
-import { SmoothScroll } from '../components/motion/SmoothScroll'
 
 function PageTransition() {
   const pathname = useRouterState({ select: (s) => s.location.pathname })
@@ -21,12 +20,13 @@ function PageTransition() {
 export const Route = createRootRoute({
   component: () => (
     <MotionConfig reducedMotion="user">
-      <SmoothScroll>
-        <AppShell>
-          <Toast.Provider placement="bottom end" />
-          <PageTransition />
-        </AppShell>
-      </SmoothScroll>
+      <AppShell>
+        <Toast.Provider
+          placement="bottom end"
+          className="max-lg:bottom-[calc(5rem+env(safe-area-inset-bottom))]"
+        />
+        <PageTransition />
+      </AppShell>
     </MotionConfig>
   ),
 })

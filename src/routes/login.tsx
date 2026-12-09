@@ -37,7 +37,7 @@ function LoginPage() {
     <div className="mx-auto grid max-w-4xl gap-6 md:grid-cols-2">
       <Card className="p-6 sm:p-8">
         <Card.Header className="mb-2 gap-1.5">
-          <BaleraMark className="mb-2 size-12 drop-shadow-[3px_3px_0_#0a0f0d]" />
+          <BaleraMark className="mb-2 size-12 drop-shadow-[3px_3px_0_var(--ink-shadow)]" />
           <Card.Title className="text-2xl font-bold">{t('auth.title')}</Card.Title>
           <Card.Description>{t('auth.subtitle')}</Card.Description>
         </Card.Header>
@@ -59,12 +59,12 @@ function LoginPage() {
               type="email"
             >
               <Label>{t('auth.email')}</Label>
-              <Input variant="secondary" placeholder="nama@email.com" />
+              <Input placeholder="nama@email.com" />
               <FieldError>{t('auth.invalidEmail')}</FieldError>
             </TextField>
             <TextField value={password} onChange={setPassword} type="password">
               <Label>{t('auth.password')}</Label>
-              <Input variant="secondary" placeholder="••••••••" />
+              <Input placeholder="••••••••" />
             </TextField>
             <Button type="submit" fullWidth isPending={loading === email && !!email}>
               {t('auth.submit')}
@@ -83,7 +83,7 @@ function LoginPage() {
               key={u.id}
               onClick={() => void signIn(u.email)}
               disabled={!!loading}
-              className="flex items-center gap-3 rounded-2xl border border-border bg-surface p-4 text-left transition hover:border-foreground hover:shadow-sm disabled:opacity-60"
+              className="flex items-center gap-3 rounded-2xl border border-field-border bg-surface p-4 text-left transition hover:border-foreground hover:bg-surface-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:opacity-60"
             >
               <Avatar color={u.role === 'seller' ? 'warning' : 'accent'}>
                 <Avatar.Fallback>{u.name.slice(0, 2).toUpperCase()}</Avatar.Fallback>
