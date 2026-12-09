@@ -1,9 +1,10 @@
 import { Skeleton, cn } from '@heroui/react'
-import { FunnelSimpleIcon, MagnifyingGlassIcon } from '@phosphor-icons/react'
+import { FunnelSimpleIcon } from '@phosphor-icons/react'
 import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
 import { z } from 'zod'
 import { AuctionGrid, EmptyState } from '../../components/AuctionCard'
+import { AuctionSearch } from '../../components/AuctionSearch'
 import { useAuctions } from '../../services/queries'
 import { CATEGORIES } from '../../types'
 
@@ -72,15 +73,7 @@ function AuctionsPage() {
           <h1 className="text-3xl font-extrabold tracking-tight">{t('list.title')}</h1>
           <p className="text-sm text-muted">{t('list.results', { count: data?.length ?? 0 })}</p>
         </div>
-        <div className="relative w-full sm:w-72">
-          <MagnifyingGlassIcon className="absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
-          <input
-            defaultValue={search.q}
-            onChange={(e) => set({ q: e.target.value || undefined })}
-            placeholder={t('common.search')}
-            className="h-10 w-full rounded-xl border border-field-border bg-surface pl-9 pr-3 text-sm outline-none focus:border-focus dark:bg-field"
-          />
-        </div>
+        <AuctionSearch value={search.q ?? ''} onChange={(q) => set({ q: q || undefined })} />
       </div>
 
       <div className="space-y-3 rounded-3xl border border-border bg-surface p-4">

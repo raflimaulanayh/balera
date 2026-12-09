@@ -3,13 +3,16 @@ import {
   ArrowLeftIcon,
   ClockCounterClockwiseIcon,
   HeartIcon,
+  PencilSimpleIcon,
   RobotIcon,
   StorefrontIcon,
   TimerIcon,
+  TrashIcon,
   UsersIcon,
 } from '@phosphor-icons/react'
-import { createFileRoute, Link } from '@tanstack/react-router'
+import { createFileRoute, Link, useNavigate } from '@tanstack/react-router'
 import { formatDistanceToNow } from 'date-fns'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Countdown, StatusChip, TypeChip } from '../../components/auction-bits'
 import { Gallery } from '../../components/media'
@@ -18,6 +21,7 @@ import { DutchPanel } from '../../features/auctions/DutchPanel'
 import { EnglishPanel } from '../../features/auctions/EnglishPanel'
 import { SealedPanel } from '../../features/auctions/SealedPanel'
 import { isWinner, WinMoment, WinStamp } from '../../features/auctions/WinMoment'
+import { DeleteAuctionModal, type DeleteTarget } from '../../features/seller/DeleteAuctionModal'
 import { auctionStatus, dutchPrice, resolveSealed } from '../../lib/auction-rules'
 import { formatRupiah } from '../../lib/money'
 import { useRealtime } from '../../lib/realtime'
@@ -174,11 +178,13 @@ function BidHistory({ detail }: { detail: AuctionDetail }) {
 
 function AuctionPage() {
   const { t } = useTranslation()
+  const navigate = useNavigate()
   const { auctionId } = Route.useParams()
   const { data: detail, isPending, isError } = useAuction(auctionId)
   const user = useSession((s) => s.user)
   const now = useNow()
   const toggleWatch = useToggleWatch(auctionId)
+  const [deleteTarget, setDeleteTarget] = useState<DeleteTarget | null>(null)
 
   useRealtime((e) => {
     if (e.type === 'AuctionExtended' && e.auctionId === auctionId)
@@ -209,9 +215,33 @@ function AuctionPage() {
     ) : null
   } else if (user.id === auction.sellerId) {
     panel = (
-      <p className="rounded-xl bg-surface-secondary p-3 text-sm text-muted">
-        {t('auction.ownAuction')}
-      </p>
+      <div className="space-y-3">
+        <p className="rounded-xl bg-surface-secondary p-3 text-sm text-muted">
+          {t('auction.ownAuction')}
+        </p>
+        <div className="flex items-center gap-2">
+          <LinkButton
+            to="/sell/$auctionId/edit"
+            params={{ auctionId: auction.id }}
+            variant="outline"
+            className="flex-1"
+          >
+            <PencilSimpleIcon weight="bold" /> {t('seller.editTitle')}
+          </LinkButton>
+          <Button
+            variant="danger-soft"
+            onPress={() =>
+              setDeleteTarget({
+                id: auction.id,
+                title: auction.title,
+                bidCount: detail.bidCount,
+              })
+            }
+          >
+            <TrashIcon weight="bold" /> {t('seller.delete')}
+          </Button>
+        </div>
+      </div>
     )
   } else if (auction.type === 'english') {
     panel = <EnglishPanel detail={detail} user={user} live={live} />
@@ -302,6 +332,11 @@ function AuctionPage() {
           <BidHistory detail={detail} />
         </div>
       </div>
+      <DeleteAuctionModal
+        target={deleteTarget}
+        onClose={() => setDeleteTarget(null)}
+        onDeleted={() => void navigate({ to: '/sell' })}
+      />
     </div>
   )
 }

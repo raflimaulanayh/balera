@@ -2,7 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { toast } from '@heroui/react'
 import { formatRupiah } from '../lib/money'
-import type { NewAuctionInput } from '../types'
+import type { NewAuctionInput, UpdateAuctionInput } from '../types'
 import * as api from './auctionService'
 import { AuctionError, type AuctionFilters } from './auctionService'
 import { useSession } from './authService'
@@ -55,10 +55,16 @@ export function useErrorToast() {
   return (error: unknown) => {
     if (error instanceof AuctionError) {
       const min = error.params.min as number | undefined
+      const available = error.params.available as number | undefined
       const message =
         error.code === 'bidTooLow'
           ? t('errors.bidTooLow', { min: formatRupiah(min ?? 0) })
-          : t(`errors.${error.code as 'notLive' | 'ownAuction' | 'notFound'}`)
+          : error.code === 'insufficientBalance'
+            ? t('errors.insufficientBalance', {
+                needed: formatRupiah(min ?? 0),
+                available: formatRupiah(available ?? 0),
+              })
+            : t(`errors.${error.code as 'notLive' | 'ownAuction' | 'notFound' | 'forbidden'}`)
       toast.danger(message)
     } else {
       toast.danger(t('errors.generic'))
@@ -98,3 +104,9 @@ export const useToggleWatch = (id: string) =>
 
 export const useCreateAuction = () =>
   useAuctionMutation((input: NewAuctionInput) => api.createAuction(input, requireUser()))
+
+export const useUpdateAuction = (id: string) =>
+  useAuctionMutation((input: UpdateAuctionInput) => api.updateAuction(id, input, requireUser()))
+
+export const useDeleteAuction = () =>
+  useAuctionMutation((id: string) => api.deleteAuction(id, requireUser()))

@@ -84,3 +84,19 @@ export type NewAuctionInput = Pick<
   | 'intervalSec'
   | 'images'
 > & { durationMin: number }
+
+export type UpdateAuctionInput = Partial<
+  Pick<
+    Auction,
+    | 'title'
+    | 'description'
+    | 'category'
+    | 'startingPrice'
+    | 'reservePrice'
+    | 'buyNowPrice'
+    | 'floorPrice'
+    | 'decrement'
+    | 'intervalSec'
+    | 'images'
+  >
+> & { durationMin?: number }

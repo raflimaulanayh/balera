@@ -14,6 +14,8 @@ import { formatRupiah } from '../../lib/money'
 import type { AuctionDetail } from '../../services/auctionService'
 import { useBuyNow, usePlaceBid, useSetProxy } from '../../services/queries'
 import type { User } from '../../types'
+import { BalanceBar } from '../wallet/BalanceBar'
+import { AutoBidCheck } from './AutoBidCheck'
 import { MoneyInput } from './MoneyInput'
 
 export function EnglishPanel({
@@ -92,12 +94,14 @@ export function EnglishPanel({
               {quick.map((q) => (
                 <button
                   key={q}
+                  type="button"
+                  aria-pressed={amount === q}
                   onClick={() => setAmount(q)}
                   className={cn(
-                    'tabular rounded-full border px-3 py-1.5 text-sm font-semibold transition',
+                    'tabular rounded-full border px-3.5 py-1.5 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus',
                     amount === q
-                      ? 'border-foreground bg-accent-soft text-brand'
-                      : 'border-border hover:border-foreground',
+                      ? 'border-ink bg-accent text-accent-foreground shadow-[2px_2px_0_var(--ink-shadow)]'
+                      : 'border-field-border bg-surface text-muted hover:bg-surface-secondary hover:text-foreground',
                   )}
                 >
                   {formatRupiah(q, true)}
@@ -105,6 +109,7 @@ export function EnglishPanel({
               ))}
             </div>
             <MoneyInput id="bid" label={t('english.yourBid')} value={amount} onChange={setAmount} />
+            <BalanceBar userId={user.id} auctionId={auction.id} requiredAmount={amount} />
             <Button
               fullWidth
               size="lg"
@@ -147,6 +152,7 @@ export function EnglishPanel({
               value={proxyMax}
               onChange={setProxyMax}
             />
+            <AutoBidCheck maximum={proxyMax} minimum={min} />
             <Button
               fullWidth
               variant="tertiary"

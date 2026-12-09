@@ -1,8 +1,17 @@
-import { Card, Skeleton } from '@heroui/react'
-import { CoinsIcon, GavelIcon, PlusIcon, PulseIcon } from '@phosphor-icons/react'
+import { Button, Card, Skeleton } from '@heroui/react'
+import {
+  CoinsIcon,
+  GavelIcon,
+  PencilSimpleIcon,
+  PlusIcon,
+  PulseIcon,
+  TrashIcon,
+} from '@phosphor-icons/react'
 import { createFileRoute } from '@tanstack/react-router'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { AuctionGrid, EmptyState } from '../../components/AuctionCard'
+import { DeleteAuctionModal, type DeleteTarget } from '../../features/seller/DeleteAuctionModal'
 import { auctionStatus } from '../../lib/auction-rules'
 import { requireAuth } from '../../lib/guard'
 import { formatRupiah } from '../../lib/money'
@@ -21,6 +30,7 @@ function SellerDashboard() {
   const user = useSession((s) => s.user)
   const { data, isPending } = useSellerAuctions()
   const now = useNow()
+  const [deleteTarget, setDeleteTarget] = useState<DeleteTarget | null>(null)
 
   if (user?.role !== 'seller') return <EmptyState message={t('seller.onlySeller')} />
 
@@ -79,11 +89,41 @@ function SellerDashboard() {
         {isPending ? (
           <Skeleton className="h-80 rounded-3xl" />
         ) : list.length ? (
-          <AuctionGrid auctions={list} />
+          <AuctionGrid
+            auctions={list}
+            renderFooter={(auction) => (
+              <div className="flex items-center gap-2">
+                <LinkButton
+                  to="/sell/$auctionId/edit"
+                  params={{ auctionId: auction.id }}
+                  variant="outline"
+                  size="sm"
+                  className="flex-1"
+                >
+                  <PencilSimpleIcon weight="bold" /> {t('seller.edit')}
+                </LinkButton>
+                <Button
+                  variant="danger-soft"
+                  size="sm"
+                  aria-label={`${t('seller.delete')} ${auction.title}`}
+                  onPress={() =>
+                    setDeleteTarget({
+                      id: auction.id,
+                      title: auction.title,
+                      bidCount: auction.bidCount,
+                    })
+                  }
+                >
+                  <TrashIcon weight="bold" /> {t('seller.delete')}
+                </Button>
+              </div>
+            )}
+          />
         ) : (
           <EmptyState message={t('seller.empty')} />
         )}
       </section>
+      <DeleteAuctionModal target={deleteTarget} onClose={() => setDeleteTarget(null)} />
     </div>
   )
 }

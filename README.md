@@ -2,7 +2,7 @@
 
 > **Barang incaran. Tiga cara menang.** Balera berasal dari _Balai Lelang Nusantara_. Aset brand ada di `public/brand/`.
 
-Prototype frontend untuk tugas kuliah (backend: Laravel, dikerjakan terpisah). Saat ini memakai **data dummy** dan **login dummy**, tanpa API.
+Prototype frontend untuk tugas kuliah (backend: Laravel, dikerjakan terpisah). Katalog dan login masih menggunakan data demo di browser.
 
 ## Menjalankan
 
@@ -11,6 +11,8 @@ bun install
 bun run dev        # http://localhost:5173
 bun run build      # build + typecheck
 ```
+
+Untuk mengaktifkan **Tanya AI**, isi `GEMINI_API_KEY` dan `GEMINI_MODEL` di `.env.local`. Endpoint `/api/auction-chat` menggunakan keduanya di server. Untuk deployment Vercel, tambahkan variabel yang sama di pengaturan proyek sebelum redeploy. Chat menggunakan data publik lelang aktif dari katalog demo.
 
 ## Fitur
 

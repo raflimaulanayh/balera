@@ -13,6 +13,7 @@ import {
 } from '../lib/auction-rules'
 import { realtime } from '../lib/realtime'
 import { useDb } from '../mocks/db'
+import { getAuctionHold, getWalletSummary, isBotUser } from './walletService'
 import type {
   Auction,
   AuctionStatus,
@@ -21,6 +22,7 @@ import type {
   Category,
   NewAuctionInput,
   SealedResult,
+  UpdateAuctionInput,
   User,
 } from '../types'
 
@@ -128,6 +130,16 @@ function requireLive(auction: Auction | undefined, user: User): Auction {
   return auction
 }
 
+function requireBalance(userId: string, auctionId: string, amount: number, now = Date.now()) {
+  if (isBotUser(userId)) return
+  const { available } = getWalletSummary(userId, now)
+  const existingHold = getAuctionHold(userId, auctionId, now)
+  const usable = available + existingHold
+  if (amount > usable) {
+    throw new AuctionError('insufficientBalance', { min: amount, available: usable })
+  }
+}
+
 /** English bid. Also used by the simulator bots, hence no artificial delay here. */
 export function placeBidNow(auctionId: string, user: Pick<User, 'id' | 'name'>, amount: number) {
   const db = useDb.getState()
@@ -139,6 +151,7 @@ export function placeBidNow(auctionId: string, user: Pick<User, 'id' | 'name'>, 
   const count = db.bids.filter((b) => b.auctionId === auctionId).length
   const min = minNextBid(auction, count)
   if (amount < min) throw new AuctionError('bidTooLow', { min })
+  requireBalance(user.id, auctionId, amount, now)
   const previousLeader = db.bids
     .filter((b) => b.auctionId === auctionId)
     .sort((a, b) => b.at - a.at)[0]
@@ -195,6 +208,7 @@ export async function setProxyBid(auctionId: string, user: User, max: number) {
   const count = db.bids.filter((b) => b.auctionId === auctionId).length
   const min = minNextBid(auction, count)
   if (max < min) throw new AuctionError('bidTooLow', { min })
+  requireBalance(user.id, auctionId, max)
   useDb.setState({
     proxies: [
       ...db.proxies.filter((p) => !(p.auctionId === auctionId && p.userId === user.id)),
@@ -218,6 +232,7 @@ export async function buyNow(auctionId: string, user: User) {
   )
   const price = auction.type === 'dutch' ? dutchPrice(auction, now) : auction.buyNowPrice
   if (!price) throw new AuctionError('notLive')
+  requireBalance(user.id, auctionId, price, now)
   const bid: Bid = {
     id: uid(),
     auctionId,
@@ -245,6 +260,7 @@ export async function submitSealedBid(auctionId: string, user: User, amount: num
   )
   if (amount < auction.startingPrice)
     throw new AuctionError('bidTooLow', { min: auction.startingPrice })
+  requireBalance(user.id, auctionId, amount)
   const bid: Bid = {
     id: uid(),
     auctionId,
@@ -291,6 +307,72 @@ export async function createAuction(input: NewAuctionInput, user: User) {
   }
   useDb.setState((s) => ({ auctions: [auction, ...s.auctions] }))
   return auction
+}
+
+export async function updateAuction(
+  id: string,
+  input: UpdateAuctionInput,
+  user: User,
+): Promise<Auction> {
+  await delay(250)
+  const { auctions, bids } = useDb.getState()
+  const existing = auctions.find((a) => a.id === id)
+  if (!existing) throw new AuctionError('notFound')
+  if (existing.sellerId !== user.id) throw new AuctionError('forbidden')
+
+  const hasBids = bids.some((b) => b.auctionId === id)
+  const locked = hasBids || Boolean(existing.soldAt)
+  const { durationMin, ...rest } = input
+
+  const next: Auction = {
+    ...existing,
+    title: rest.title !== undefined ? rest.title.trim() : existing.title,
+    description: rest.description !== undefined ? rest.description.trim() : existing.description,
+    category: rest.category ?? existing.category,
+    images: rest.images !== undefined ? rest.images : existing.images,
+  }
+
+  if (!locked) {
+    if (rest.startingPrice !== undefined) {
+      next.startingPrice = rest.startingPrice
+      next.currentPrice = rest.startingPrice
+    }
+    if (existing.type === 'english') {
+      if ('reservePrice' in rest) next.reservePrice = rest.reservePrice || undefined
+      if ('buyNowPrice' in rest) next.buyNowPrice = rest.buyNowPrice || undefined
+    }
+    if (existing.type === 'dutch') {
+      if (rest.floorPrice !== undefined) next.floorPrice = rest.floorPrice
+      if (rest.decrement !== undefined) next.decrement = rest.decrement
+      if (rest.intervalSec !== undefined) next.intervalSec = rest.intervalSec
+    }
+    if (durationMin !== undefined && durationMin > 0) {
+      const now = Date.now()
+      next.endsAt = Math.max(now, existing.startsAt) + durationMin * 60_000
+    }
+  }
+
+  useDb.setState((s) => ({
+    auctions: s.auctions.map((a) => (a.id === id ? next : a)),
+  }))
+  return next
+}
+
+export async function deleteAuction(id: string, user: User): Promise<void> {
+  await delay(250)
+  const { auctions } = useDb.getState()
+  const existing = auctions.find((a) => a.id === id)
+  if (!existing) throw new AuctionError('notFound')
+  if (existing.sellerId !== user.id) throw new AuctionError('forbidden')
+
+  useDb.setState((s) => ({
+    auctions: s.auctions.filter((a) => a.id !== id),
+    bids: s.bids.filter((b) => b.auctionId !== id),
+    proxies: s.proxies.filter((p) => p.auctionId !== id),
+    watchlist: Object.fromEntries(
+      Object.entries(s.watchlist).map(([uid, ids]) => [uid, ids.filter((x) => x !== id)]),
+    ),
+  }))
 }
 
 export type MyBidState = 'leading' | 'outbid' | 'won' | 'lost' | 'sealed'

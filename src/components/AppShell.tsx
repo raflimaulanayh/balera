@@ -3,14 +3,13 @@ import {
   GavelIcon,
   HouseIcon,
   ListBulletsIcon,
-  MagnifyingGlassIcon,
   MoonIcon,
   SunIcon,
   TranslateIcon,
   UserCircleIcon,
 } from '@phosphor-icons/react'
 import { useQueryClient } from '@tanstack/react-query'
-import { Link, useNavigate } from '@tanstack/react-router'
+import { Link } from '@tanstack/react-router'
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { formatRupiah } from '../lib/money'
@@ -20,6 +19,8 @@ import { useSession } from '../services/authService'
 import { keys } from '../services/queries'
 import { useTheme } from '../theme'
 import type { User } from '../types'
+import { AuctionChat } from './AuctionChat'
+import { AuctionSearch } from './AuctionSearch'
 import { BaleraLogo } from './BaleraLogo'
 import { LinkButton } from './LinkButton'
 
@@ -60,35 +61,6 @@ function ThemeToggle() {
     >
       {dark ? <SunIcon weight="bold" /> : <MoonIcon weight="bold" />}
     </Button>
-  )
-}
-
-function SearchBox() {
-  const { t } = useTranslation()
-  const navigate = useNavigate()
-  const [q, setQ] = useState('')
-  return (
-    <form
-      className="relative w-full max-w-sm"
-      role="search"
-      onSubmit={(e) => {
-        e.preventDefault()
-        void navigate({ to: '/auctions', search: { q: q.trim() || undefined } })
-      }}
-    >
-      <MagnifyingGlassIcon
-        className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-paper/75"
-        aria-hidden="true"
-      />
-      <input
-        type="search"
-        aria-label={t('common.search')}
-        value={q}
-        onChange={(e) => setQ(e.target.value)}
-        placeholder={t('common.search')}
-        className="h-10 w-full rounded-xl border border-paper/20 bg-paper/10 pl-9 pr-4 text-sm text-paper placeholder:text-paper/75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime dark:border-field-border dark:bg-field"
-      />
-    </form>
   )
 }
 
@@ -176,6 +148,7 @@ function LiveSync() {
 export function AppShell({ children }: { children: React.ReactNode }) {
   const { t } = useTranslation()
   const user = useSession((s) => s.user)
+  const [search, setSearch] = useState('')
 
   return (
     <div className="flex min-h-dvh flex-col pt-[env(safe-area-inset-top)] pb-[calc(4rem+env(safe-area-inset-bottom))] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] lg:pb-0">
@@ -204,7 +177,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 </Link>
               )}
             </nav>
-            <SearchBox />
+            <AuctionSearch value={search} onChange={setSearch} inHeader />
           </div>
           <div className="flex shrink-0 items-center gap-1">
             <LanguageSwitcher />
@@ -243,6 +216,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </div>
       </footer>
       <MobileNavigation user={user} />
+      <AuctionChat />
     </div>
   )
 }

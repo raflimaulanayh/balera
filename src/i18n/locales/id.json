@@ -3,6 +3,7 @@
     "appName": "Balera",
     "tagline": "Barang incaran. Tiga cara menang.",
     "search": "Cari barang lelang…",
+    "searchSuggestions": "Saran pencarian lelang",
     "navigation": "Navigasi utama",
     "home": "Beranda",
     "bidsNav": "Tawaran",
@@ -83,6 +84,30 @@
     "fashion": "Fashion",
     "other": "Lainnya"
   },
+  "chat": {
+    "title": "Asisten Lelang",
+    "open": "Tanya AI",
+    "close": "Tutup asisten lelang",
+    "expand": "Perbesar asisten",
+    "contract": "Perkecil asisten",
+    "intro": "Cari barang sesuai budget atau tanya cara ikut lelang di Balera.",
+    "exampleSearch": "Ada sepatu aktif di bawah Rp5 juta?",
+    "exampleRules": "Bagaimana cara ikut lelang tertutup?",
+    "placeholder": "Tanya tentang lelang…",
+    "send": "Kirim pertanyaan",
+    "thinking": "Asisten sedang menjawab…",
+    "details": "Lihat lelang",
+    "price": {
+      "english": "Tawaran minimum",
+      "dutch": "Harga saat ini",
+      "sealed": "Harga awal"
+    },
+    "error": {
+      "rate": "Asisten sedang sibuk. Coba lagi sebentar.",
+      "unavailable": "Asisten belum tersedia di lingkungan ini.",
+      "failed": "Jawaban belum bisa dimuat. Coba kirim ulang."
+    }
+  },
   "list": {
     "title": "Semua lelang",
     "results_one": "{{count}} lelang",
@@ -134,6 +159,13 @@
     "proxyDesc": "Tentukan batas maksimal. Sistem akan menawar otomatis seminimal mungkin untuk menjaga posisimu.",
     "proxyMax": "Batas maksimal",
     "proxySet": "Aktifkan auto-bid",
+    "proxyCheck": "Cek batas auto-bid",
+    "proxyCheckResult": {
+      "below": "Batasmu kurang {{amount}} dari tawaran minimum.",
+      "equal": "Batasmu pas dengan tawaran minimum.",
+      "above": "Batasmu {{amount}} di atas tawaran minimum."
+    },
+    "proxyCheckUnavailable": "Penjelasan AI belum tersedia. Kamu tetap bisa melihat hasil cek di atas.",
     "proxyActive": "Auto-bid aktif hingga {{max}}",
     "buyNow": "Beli sekarang {{price}}",
     "bidSuccess": "Tawaran {{amount}} berhasil dipasang",
@@ -215,7 +247,19 @@
     "cover": "Cover",
     "addPhoto": "Tambah foto",
     "photoError": "Beberapa foto tidak bisa dibuka. Coba pakai file JPG atau PNG.",
-    "removePhoto": "Hapus foto"
+    "removePhoto": "Hapus foto",
+    "edit": "Edit",
+    "editTitle": "Edit lelang",
+    "delete": "Hapus",
+    "deleteTitle": "Hapus lelang?",
+    "deleteConfirm": "Lelang \"{{title}}\" akan dihapus permanen beserta riwayat tawarannya.",
+    "deleteHasBids": "Lelang ini sudah memiliki {{count}} tawaran. Penghapusan akan membatalkan semua tawaran tersebut.",
+    "deleteAction": "Ya, hapus",
+    "saveChanges": "Simpan perubahan",
+    "updated": "Perubahan lelang berhasil disimpan",
+    "deleted": "Lelang berhasil dihapus",
+    "rulesLocked": "Harga dan durasi dikunci karena lelang sudah memiliki tawaran atau sudah terjual. Kamu tetap bisa memperbarui foto, nama, deskripsi, dan kategori.",
+    "notOwner": "Kamu hanya bisa mengelola lelang milikmu sendiri."
   },
   "auth": {
     "title": "Masuk ke Balera",
@@ -234,6 +278,8 @@
     "notLive": "Lelang sedang tidak berlangsung",
     "ownAuction": "Kamu tidak bisa menawar lelang sendiri",
     "notFound": "Lelang tidak ditemukan",
+    "forbidden": "Kamu tidak punya akses untuk mengubah lelang ini",
+    "insufficientBalance": "Saldo tersedia ({{available}}) kurang dari nominal tawaran ({{needed}}). Isi saldo dulu ya.",
     "generic": "Terjadi kesalahan, coba lagi"
   },
   "hero": {
@@ -284,18 +330,12 @@
     "winNote": "Pembayaran & pengiriman diatur setelah menang"
   },
   "page": {
-    "notFoundNote": "eh, kayaknya nyasar deh",
-    "notFoundLead": "Halaman ini",
-    "notFoundMark": "udah kejual.",
-    "notFoundBody": "Atau memang nggak pernah ada. Coba cek lagi alamatnya, atau langsung lihat lelang yang lagi seru.",
-    "notFoundCard": "dicari ke mana-mana, nggak ketemu",
+    "notFoundTitle": "Halaman tidak ditemukan",
+    "notFoundBody": "Cek kembali alamat yang kamu buka atau lihat lelang lain di Balera.",
     "browse": "Lihat lelang",
     "home": "Ke beranda",
-    "errorNote": "waduh, ada yang error",
-    "errorLead": "Palunya",
-    "errorMark": "kepeleset.",
-    "errorBody": "Terjadi kesalahan saat memuat halaman ini. Coba muat ulang — kalau masih error, kembali ke halaman sebelumnya.",
-    "errorCard": "tenang, data kamu aman",
+    "errorTitle": "Halaman gagal dimuat",
+    "errorBody": "Coba muat halaman ini lagi. Kalau masih bermasalah, kamu bisa kembali ke beranda.",
     "retry": "Coba lagi",
     "details": "Detail error (mode dev)"
   },
@@ -314,11 +354,55 @@
     "paidAt": "Harga akhir"
   },
   "payment": {
-    "title": "Detail pembayaran",
+    "title": "Checkout pembayaran",
     "item": "Harga akhir barang lelang",
     "fee": "Biaya layanan",
     "total": "Total dibayar",
-    "prototypeNote": "Mode prototype: metode pembayaran akan tersedia setelah aplikasi terhubung dengan backend Balera.",
+    "methodTitle": "Metode pembayaran",
+    "methodWallet": "Saldo Balera",
+    "methodWalletDesc": "Potong langsung dari saldo depositmu",
+    "methodVa": "Virtual Account",
+    "methodVaDesc": "BCA / Mandiri / BNI (simulasi instan)",
+    "methodQris": "QRIS",
+    "methodQrisDesc": "Scan & bayar instan (simulasi)",
+    "shippingTitle": "Alamat pengiriman",
+    "shippingPlaceholder": "Masukkan alamat lengkap penerima…",
+    "payNow": "Bayar sekarang",
+    "processing": "Memproses pembayaran…",
+    "paidTitle": "Pembayaran berhasil!",
+    "paidBadge": "Lunas",
+    "paidDesc": "Pesananmu sudah terkonfirmasi dan penjual akan segera memproses pengiriman.",
+    "invoiceNo": "No. invoice",
+    "paidAt": "Waktu bayar",
+    "method": "Metode",
+    "walletNotEnough": "Saldo Balera tidak cukup untuk total ini. Top up dulu atau pilih metode lain.",
+    "prototypeNote": "Simulasi checkout: tidak ada dana asli yang didebit.",
     "backToAuction": "Kembali ke lelang"
+  },
+  "wallet": {
+    "title": "Dompet Balera",
+    "menu": "Dompet & saldo",
+    "available": "Saldo tersedia",
+    "total": "Total saldo",
+    "held": "Ditahan (escrow)",
+    "heldNote": "Saldo ditahan otomatis saat tawaranmu memimpin atau menunggu checkout, dan kembali otomatis jika tersalip.",
+    "topUp": "Isi saldo",
+    "topUpAmount": "Nominal deposit",
+    "topUpMethod": "Metode deposit",
+    "topUpAction": "Lanjut bayar",
+    "topUpSuccess": "Deposit {{amount}} via {{provider}} berhasil masuk",
+    "vaNumber": "Nomor Virtual Account",
+    "accountName": "Penerima",
+    "copy": "Salin",
+    "copied": "Disalin",
+    "qrisHint": "Scan QRIS ini dari BCA Mobile, Livin', GoPay, OVO, DANA, atau ShopeePay.",
+    "ewalletHint": "Konfirmasi permintaan pembayaran di aplikasi {{provider}} kamu untuk menyelesaikan deposit.",
+    "confirmPaid": "Saya sudah bayar",
+    "verifying": "Memverifikasi pembayaran…",
+    "changeMethod": "Ganti metode",
+    "feeFree": "Bebas biaya admin",
+    "insufficientHint": "Saldo tidak cukup untuk nominal ini. Isi saldo dulu agar bisa menawar.",
+    "history": "Riwayat transaksi",
+    "noHistory": "Belum ada transaksi."
   }
 }

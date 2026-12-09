@@ -12,7 +12,13 @@ import { AnimatedPrice } from './motion/AnimatedPrice'
 import { WinStamp } from '../features/auctions/WinMoment'
 import { useSession } from '../services/authService'
 
-export function AuctionCard({ auction }: { auction: AuctionSummary }) {
+export function AuctionCard({
+  auction,
+  footer,
+}: {
+  auction: AuctionSummary
+  footer?: React.ReactNode
+}) {
   const { t } = useTranslation()
   const now = useNow()
   const userId = useSession((s) => s.user?.id)
@@ -28,13 +34,13 @@ export function AuctionCard({ auction }: { auction: AuctionSummary }) {
           : t('auction.startingPrice')
 
   return (
-    <Link
-      to="/auctions/$auctionId"
-      params={{ auctionId: auction.id }}
-      className="group block h-full"
-    >
+    <Card className="group flex h-full flex-col overflow-hidden p-0 transition duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[var(--surface-shadow-hover)]">
       {/* Brand rule: prices stay upright, so the hover lifts the card instead of tilting it. */}
-      <Card className="h-full overflow-hidden p-0 transition duration-200 group-hover:-translate-x-0.5 group-hover:-translate-y-0.5 group-hover:shadow-[var(--surface-shadow-hover)]">
+      <Link
+        to="/auctions/$auctionId"
+        params={{ auctionId: auction.id }}
+        className="flex flex-1 flex-col"
+      >
         <div className="relative">
           <CardCarousel
             images={auction.images}
@@ -50,7 +56,7 @@ export function AuctionCard({ auction }: { auction: AuctionSummary }) {
             <TypeChip type={auction.type} />
           </div>
         </div>
-        <Card.Content className="gap-3 p-4">
+        <Card.Content className="flex-1 gap-3 p-4">
           <p className="line-clamp-2 min-h-10 text-sm font-semibold leading-snug">
             {auction.title}
           </p>
@@ -69,7 +75,7 @@ export function AuctionCard({ auction }: { auction: AuctionSummary }) {
             )}
           </div>
           {status !== 'ended' && (
-            <div className="flex items-center justify-between rounded-lg bg-surface-secondary px-3 py-2 text-xs">
+            <div className="mt-auto flex items-center justify-between rounded-lg bg-surface-secondary px-3 py-2 text-xs">
               <span className="flex items-center gap-1.5 text-muted">
                 <ClockIcon weight="bold" />
                 {status === 'upcoming' ? t('auction.startsIn') : t('auction.endsIn')}
@@ -78,12 +84,19 @@ export function AuctionCard({ auction }: { auction: AuctionSummary }) {
             </div>
           )}
         </Card.Content>
-      </Card>
-    </Link>
+      </Link>
+      {footer && <div className="border-t border-border p-3">{footer}</div>}
+    </Card>
   )
 }
 
-export function AuctionGrid({ auctions }: { auctions: AuctionSummary[] }) {
+export function AuctionGrid({
+  auctions,
+  renderFooter,
+}: {
+  auctions: AuctionSummary[]
+  renderFooter?: (auction: AuctionSummary) => React.ReactNode
+}) {
   return (
     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
       {auctions.map((a, i) => (
@@ -94,7 +107,7 @@ export function AuctionGrid({ auctions }: { auctions: AuctionSummary[] }) {
           viewport={{ once: true, margin: '-40px' }}
           transition={{ type: 'spring', stiffness: 110, damping: 18, delay: (i % 4) * 0.07 }}
         >
-          <AuctionCard auction={a} />
+          <AuctionCard auction={a} footer={renderFooter?.(a)} />
         </motion.div>
       ))}
     </div>

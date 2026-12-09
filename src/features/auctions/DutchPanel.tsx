@@ -6,11 +6,14 @@ import { dutchNextDropIn, dutchPrice } from '../../lib/auction-rules'
 import { formatRupiah } from '../../lib/money'
 import { useNow } from '../../lib/time'
 import type { AuctionDetail } from '../../services/auctionService'
+import { useSession } from '../../services/authService'
 import { useBuyNow } from '../../services/queries'
+import { BalanceBar } from '../wallet/BalanceBar'
 
 export function DutchPanel({ detail, live }: { detail: AuctionDetail; live: boolean }) {
   const { t } = useTranslation()
   const now = useNow()
+  const user = useSession((s) => s.user)
   const { auction } = detail
   const price = dutchPrice(auction, now)
   const floor = auction.floorPrice ?? 0
@@ -60,20 +63,23 @@ export function DutchPanel({ detail, live }: { detail: AuctionDetail; live: bool
       </p>
 
       {live && (
-        <Button
-          fullWidth
-          size="lg"
-          variant={confirming ? 'danger' : 'primary'}
-          isPending={buyNow.isPending}
-          onPress={() => {
-            if (!confirming) return setConfirming(true)
-            setConfirming(false)
-            buyNow.mutate()
-          }}
-        >
-          <ShoppingCartIcon weight="fill" />
-          {confirming ? t('dutch.confirm') : t('dutch.buyAt', { price: formatRupiah(price) })}
-        </Button>
+        <div className="space-y-3">
+          {user && <BalanceBar userId={user.id} auctionId={auction.id} requiredAmount={price} />}
+          <Button
+            fullWidth
+            size="lg"
+            variant={confirming ? 'danger' : 'primary'}
+            isPending={buyNow.isPending}
+            onPress={() => {
+              if (!confirming) return setConfirming(true)
+              setConfirming(false)
+              buyNow.mutate()
+            }}
+          >
+            <ShoppingCartIcon weight="fill" />
+            {confirming ? t('dutch.confirm') : t('dutch.buyAt', { price: formatRupiah(price) })}
+          </Button>
+        </div>
       )}
     </div>
   )

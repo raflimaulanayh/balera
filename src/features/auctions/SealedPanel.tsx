@@ -7,6 +7,7 @@ import { formatRupiah } from '../../lib/money'
 import type { AuctionDetail } from '../../services/auctionService'
 import { useSubmitSealed } from '../../services/queries'
 import type { User } from '../../types'
+import { BalanceBar } from '../wallet/BalanceBar'
 import { MoneyInput } from './MoneyInput'
 
 export function SealedPanel({
@@ -108,6 +109,7 @@ export function SealedPanel({
             value={amount}
             onChange={setAmount}
           />
+          <BalanceBar userId={user.id} auctionId={auction.id} requiredAmount={amount} />
           <Button
             fullWidth
             size="lg"

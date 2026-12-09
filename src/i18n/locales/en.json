@@ -3,6 +3,7 @@
     "appName": "Balera",
     "tagline": "Find your favorite. Three ways to win.",
     "search": "Search auctions…",
+    "searchSuggestions": "Auction search suggestions",
     "navigation": "Main navigation",
     "home": "Home",
     "bidsNav": "My Bids",
@@ -83,6 +84,30 @@
     "fashion": "Fashion",
     "other": "Other"
   },
+  "chat": {
+    "title": "Auction Assistant",
+    "open": "Ask AI",
+    "close": "Close auction assistant",
+    "expand": "Expand assistant",
+    "contract": "Shrink assistant",
+    "intro": "Find items within your budget or ask how to bid on Balera.",
+    "exampleSearch": "Any live sneaker auctions under Rp5 million?",
+    "exampleRules": "How do I enter a sealed-bid auction?",
+    "placeholder": "Ask about auctions…",
+    "send": "Send question",
+    "thinking": "The assistant is replying…",
+    "details": "View auction",
+    "price": {
+      "english": "Minimum bid",
+      "dutch": "Current price",
+      "sealed": "Starting price"
+    },
+    "error": {
+      "rate": "The assistant is busy. Try again in a moment.",
+      "unavailable": "The assistant is unavailable in this environment.",
+      "failed": "The reply could not be loaded. Try sending again."
+    }
+  },
   "list": {
     "title": "All auctions",
     "results_one": "{{count}} auction",
@@ -134,6 +159,13 @@
     "proxyDesc": "Set your maximum. We'll bid the smallest amount needed to keep you on top.",
     "proxyMax": "Maximum amount",
     "proxySet": "Enable auto-bid",
+    "proxyCheck": "Check auto-bid limit",
+    "proxyCheckResult": {
+      "below": "Your limit is {{amount}} below the minimum bid.",
+      "equal": "Your limit matches the minimum bid.",
+      "above": "Your limit is {{amount}} above the minimum bid."
+    },
+    "proxyCheckUnavailable": "The AI explanation is unavailable. The limit check is shown above.",
     "proxyActive": "Auto-bid active up to {{max}}",
     "buyNow": "Buy now {{price}}",
     "bidSuccess": "Bid of {{amount}} placed",
@@ -215,7 +247,19 @@
     "cover": "Cover",
     "addPhoto": "Add photo",
     "photoError": "Some photos could not be opened. Try a JPG or PNG file.",
-    "removePhoto": "Remove photo"
+    "removePhoto": "Remove photo",
+    "edit": "Edit",
+    "editTitle": "Edit auction",
+    "delete": "Delete",
+    "deleteTitle": "Delete auction?",
+    "deleteConfirm": "\"{{title}}\" will be permanently deleted along with its bid history.",
+    "deleteHasBids": "This auction already has {{count}} bid(s). Deleting it will remove all placed bids.",
+    "deleteAction": "Yes, delete",
+    "saveChanges": "Save changes",
+    "updated": "Auction updated",
+    "deleted": "Auction deleted",
+    "rulesLocked": "Pricing and duration are locked because this auction already has bids or is sold. You can still update photos, title, description, and category.",
+    "notOwner": "You can only manage your own auctions."
   },
   "auth": {
     "title": "Sign in to Balera",
@@ -234,6 +278,8 @@
     "notLive": "This auction is not live",
     "ownAuction": "You can't bid on your own auction",
     "notFound": "Auction not found",
+    "forbidden": "You don't have permission to modify this auction",
+    "insufficientBalance": "Available balance ({{available}}) is lower than your bid ({{needed}}). Top up first.",
     "generic": "Something went wrong, please try again"
   },
   "hero": {
@@ -284,18 +330,12 @@
     "winNote": "Payment & shipping are arranged after you win"
   },
   "page": {
-    "notFoundNote": "oops, looks like you got lost",
-    "notFoundLead": "This page",
-    "notFoundMark": "already sold.",
-    "notFoundBody": "Or it never existed. Double-check the address, or jump straight into the auctions that are heating up.",
-    "notFoundCard": "searched everywhere, nothing here",
+    "notFoundTitle": "Page not found",
+    "notFoundBody": "Check the address or browse other auctions on Balera.",
     "browse": "Browse auctions",
     "home": "Go home",
-    "errorNote": "uh-oh, something broke",
-    "errorLead": "The gavel",
-    "errorMark": "slipped.",
-    "errorBody": "Something went wrong while loading this page. Try again — if it keeps failing, go back to the previous page.",
-    "errorCard": "don’t worry, your data is safe",
+    "errorTitle": "Page couldn’t load",
+    "errorBody": "Try loading this page again. If the problem continues, you can go back to the home page.",
     "retry": "Try again",
     "details": "Error details (dev mode)"
   },
@@ -314,11 +354,55 @@
     "paidAt": "Final price"
   },
   "payment": {
-    "title": "Payment details",
+    "title": "Checkout & payment",
     "item": "Final price of the item",
     "fee": "Service fee",
     "total": "Total due",
-    "prototypeNote": "Prototype mode: payment methods will be available once the app is connected to the Balera backend.",
+    "methodTitle": "Payment method",
+    "methodWallet": "Balera Balance",
+    "methodWalletDesc": "Pay directly from your wallet deposit",
+    "methodVa": "Virtual Account",
+    "methodVaDesc": "BCA / Mandiri / BNI (instant simulation)",
+    "methodQris": "QRIS",
+    "methodQrisDesc": "Scan & pay instantly (simulation)",
+    "shippingTitle": "Shipping address",
+    "shippingPlaceholder": "Enter full delivery address…",
+    "payNow": "Pay now",
+    "processing": "Processing payment…",
+    "paidTitle": "Payment complete!",
+    "paidBadge": "Paid",
+    "paidDesc": "Your order is confirmed and the seller will prepare your item for delivery.",
+    "invoiceNo": "Invoice no.",
+    "paidAt": "Paid at",
+    "method": "Method",
+    "walletNotEnough": "Your Balera balance is too low for this total. Top up or choose another method.",
+    "prototypeNote": "Checkout simulation: no real money is charged.",
     "backToAuction": "Back to auction"
+  },
+  "wallet": {
+    "title": "Balera Wallet",
+    "menu": "Wallet & balance",
+    "available": "Available balance",
+    "total": "Total balance",
+    "held": "Held (escrow)",
+    "heldNote": "Funds are automatically held while you lead a live auction or await checkout, and released if you are outbid.",
+    "topUp": "Top up",
+    "topUpAmount": "Deposit amount",
+    "topUpMethod": "Deposit method",
+    "topUpAction": "Continue to pay",
+    "topUpSuccess": "Deposited {{amount}} via {{provider}}",
+    "vaNumber": "Virtual Account number",
+    "accountName": "Beneficiary",
+    "copy": "Copy",
+    "copied": "Copied",
+    "qrisHint": "Scan this QRIS using BCA Mobile, Livin', GoPay, OVO, DANA, or ShopeePay.",
+    "ewalletHint": "Approve the payment request in your {{provider}} app to complete the deposit.",
+    "confirmPaid": "I have paid",
+    "verifying": "Verifying payment…",
+    "changeMethod": "Change method",
+    "feeFree": "No admin fee",
+    "insufficientHint": "Not enough available balance for this amount. Top up to place your bid.",
+    "history": "Recent activity",
+    "noHistory": "No transactions yet."
   }
 }
