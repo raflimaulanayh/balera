@@ -1,4 +1,5 @@
-import { Avatar, Button, Card, Chip, Skeleton, cn, toast } from '@heroui/react'
+import { Avatar, Button, Card, Chip, Skeleton, cn } from '@heroui/react'
+import { toast } from 'sonner'
 import {
   ArrowLeftIcon,
   ClockCounterClockwiseIcon,

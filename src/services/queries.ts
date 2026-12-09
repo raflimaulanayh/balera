@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
-import { toast } from '@heroui/react'
+import { toast } from 'sonner'
 import { formatRupiah } from '../lib/money'
 import type { NewAuctionInput, UpdateAuctionInput } from '../types'
 import * as api from './auctionService'
@@ -65,9 +65,9 @@ export function useErrorToast() {
                 available: formatRupiah(available ?? 0),
               })
             : t(`errors.${error.code as 'notLive' | 'ownAuction' | 'notFound' | 'forbidden'}`)
-      toast.danger(message)
+      toast.error(message)
     } else {
-      toast.danger(t('errors.generic'))
+      toast.error(t('errors.generic'))
     }
   }
 }

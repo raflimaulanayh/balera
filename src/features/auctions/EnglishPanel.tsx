@@ -1,4 +1,5 @@
-import { Button, Chip, cn, toast } from '@heroui/react'
+import { Button, Chip, cn } from '@heroui/react'
+import { toast } from 'sonner'
 import {
   CheckCircleIcon,
   LightningIcon,

@@ -1,4 +1,5 @@
-import { Button, Card, Input, Label, Skeleton, TextArea, TextField, cn, toast } from '@heroui/react'
+import { Button, Card, Input, Label, Skeleton, TextArea, TextField, cn } from '@heroui/react'
+import { toast } from 'sonner'
 import { ArrowLeftIcon, FloppyDiskIcon, LockSimpleIcon, TrashIcon } from '@phosphor-icons/react'
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router'
 import { useState } from 'react'

@@ -1,4 +1,5 @@
-import { Avatar, Button, Card, FieldError, Input, Label, TextField, toast } from '@heroui/react'
+import { Avatar, Button, Card, FieldError, Input, Label, TextField } from '@heroui/react'
+import { toast } from 'sonner'
 import { ShoppingBagIcon, StorefrontIcon } from '@phosphor-icons/react'
 import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import { useState } from 'react'

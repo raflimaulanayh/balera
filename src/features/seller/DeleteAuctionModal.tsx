@@ -1,4 +1,5 @@
-import { Button, Modal, toast } from '@heroui/react'
+import { Button, Modal } from '@heroui/react'
+import { toast } from 'sonner'
 import { TrashIcon, WarningIcon } from '@phosphor-icons/react'
 import { useTranslation } from 'react-i18next'
 import { useDeleteAuction } from '../../services/queries'

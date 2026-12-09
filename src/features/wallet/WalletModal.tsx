@@ -1,4 +1,5 @@
-import { Button, Modal, cn, toast } from '@heroui/react'
+import { Button, Modal, cn } from '@heroui/react'
+import { toast } from 'sonner'
 import {
   ArrowDownLeftIcon,
   ArrowLeftIcon,

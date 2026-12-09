@@ -1,4 +1,5 @@
-import { Avatar, Dropdown, Header, Label, Separator, toast } from '@heroui/react'
+import { Avatar, Dropdown, Header, Label, Separator } from '@heroui/react'
+import { toast } from 'sonner'
 import {
   ArrowCounterClockwiseIcon,
   CaretDownIcon,

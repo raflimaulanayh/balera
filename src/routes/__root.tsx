@@ -1,7 +1,8 @@
-import { Toast } from '@heroui/react'
 import { createRootRoute, Outlet, useRouterState } from '@tanstack/react-router'
 import { MotionConfig, motion } from 'motion/react'
+import { Toaster } from 'sonner'
 import { AppShell } from '../components/AppShell'
+import { useTheme } from '../theme'
 
 function PageTransition() {
   const pathname = useRouterState({ select: (s) => s.location.pathname })
@@ -17,16 +18,24 @@ function PageTransition() {
   )
 }
 
-export const Route = createRootRoute({
-  component: () => (
+function RootLayout() {
+  const { dark } = useTheme()
+  return (
     <MotionConfig reducedMotion="user">
       <AppShell>
-        <Toast.Provider
-          placement="bottom end"
-          className="max-lg:bottom-[calc(5rem+env(safe-area-inset-bottom))]"
+        <Toaster
+          theme={dark ? 'dark' : 'light'}
+          position="bottom-right"
+          richColors
+          closeButton
+          mobileOffset={{ bottom: 'calc(5rem + env(safe-area-inset-bottom))' }}
         />
         <PageTransition />
       </AppShell>
     </MotionConfig>
-  ),
+  )
+}
+
+export const Route = createRootRoute({
+  component: RootLayout,
 })
